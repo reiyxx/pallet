@@ -1,0 +1,8 @@
+# Claude用の設定（GitHubに上げない）
+.claude/
+
+# 作業メモ（サイトに公開しない）
+差し替えガイド.txt
+
+# Macが自動で作るファイル
+.DS_Store

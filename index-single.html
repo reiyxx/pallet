@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>飲むのがもったいない｜Latte Art Cafe Pallet</title>
+  <meta name="description" content="思わず写真を撮りたくなるラテアートのお店「Pallet」。〇〇駅から徒歩1分。どの一杯に会いに来ますか？">
+  <meta name="theme-color" content="#F7F1E8">
+
+  <!-- ===== OGP（公開URLが決まったら https://example.com を差し替え） ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Latte Art Cafe Pallet">
+  <meta property="og:title" content="飲むのがもったいない｜Latte Art Cafe Pallet">
+  <meta property="og:description" content="思わず写真を撮りたくなるラテアートのお店。〇〇駅から徒歩1分。">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Latte Art Cafe Pallet のロゴ">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="images/hero.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Quicksand:wght@500;700&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
+  <!-- ============ CSS（旧 css/style.css をこのファイル内にまとめたもの） ============ -->
+  <style>
+/* =========================================================
+   Latte Art Cafe Pallet — style.css
+   色・フォントは :root の変数をまとめて変更できます
+   ========================================================= */
+:root {
+  --bg: #F7F1E8;          /* 生成り */
+  --bg-deep: #EFE5D6;
+  --card: #FFFCF7;
+  --heading: #5A4636;     /* 見出しの色（こげ茶） */
+  --text: #5A411A;        /* 見出し以外の文字の色 */
+  --text-sub: #5A411A;    /* 補足の文字も同じ色に統一 */
+  --line: #E4D7C5;
+  --accent: #D9776B;      /* ゴールボタン色（テラコッタピンク） */
+  --accent-deep: #C4605A;
+  --pink: #F2C9C2;
+  --radius: 24px;
+  --radius-s: 16px;
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+  --font-en: "Quicksand", "Zen Maru Gothic", sans-serif;
+  --font-heading: "Noto Sans JP", "Hiragino Sans", "Meiryo", sans-serif; /* メイン見出し用 */
+  --header-h: 68px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: .04em;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, h4 { color: var(--heading); } /* 見出しは元のこげ茶のまま */
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- 手描き風アイコン共通 ---------- */
+.hand-ico, .ico {
+  fill: none; stroke: currentColor; stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.hand-ico .fill { fill: var(--pink); }
+.ico .dot { fill: currentColor; stroke: none; }
+
+/* ---------- ヘッダー ---------- */
+.header {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  height: var(--header-h);
+  padding: 0 12px 0 16px;
+  padding-top: env(safe-area-inset-top);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .3s, box-shadow .3s;
+}
+.header.is-scrolled {
+  background: rgba(247, 241, 232, .92);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 2px 16px rgba(90, 70, 54, .08);
+}
+.header__logo img {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 10px rgba(90, 70, 54, .15);
+}
+.menu-btn {
+  width: 52px; height: 52px; border: 0; border-radius: 50%;
+  background: var(--card); box-shadow: 0 2px 10px rgba(90, 70, 54, .15);
+  display: grid; place-content: center; gap: 5px; cursor: pointer;
+  position: relative; z-index: 60;
+}
+.menu-btn span {
+  display: block; width: 22px; height: 2.5px; border-radius: 2px;
+  background: var(--text); transition: transform .3s, opacity .3s;
+}
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* ---------- ドロワー ---------- */
+.drawer {
+  position: fixed; inset: 0; z-index: 40;
+  background: var(--bg);
+  padding: calc(var(--header-h) + 40px) 32px 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 40px;
+  opacity: 0; transition: opacity .3s;
+  overflow-y: auto;
+}
+.drawer.is-open { opacity: 1; pointer-events: auto; }
+.drawer:not(.is-open) { pointer-events: none; } /* 閉じている間は下のページを触れるように */
+.drawer[hidden] { display: none; }
+.drawer ul { width: 100%; max-width: 360px; }
+.drawer li + li { border-top: 2px dashed var(--line); }
+.drawer li a {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 18px 0; text-decoration: none; font-size: 18px; font-weight: 500;
+}
+.drawer .en { font-family: var(--font-en); font-size: 13px; color: var(--accent); letter-spacing: .15em; }
+
+/* ---------- ボタン（ゴール） ---------- */
+/* Instagramボタン（3か所共通：淡いピンク #FAC0D1。白文字だと読みにくいため文字はこげ茶） */
+.btn-insta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 60px; min-width: 260px; padding: 14px 32px;
+  border-radius: 999px;
+  background: #FAC0D1; color: var(--text);
+  font-size: 18px; font-weight: 700; letter-spacing: .08em; text-decoration: none;
+  box-shadow: 0 6px 0 #E89AB0, 0 10px 24px rgba(232, 154, 176, .35);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-insta .ico { width: 26px; height: 26px; }
+.btn-insta:hover { transform: translateY(-2px); }
+.btn-insta:active { transform: translateY(4px); box-shadow: 0 2px 0 #E89AB0, 0 4px 12px rgba(232, 154, 176, .3); }
+.btn-insta--small { min-width: 240px; min-height: 56px; font-size: 16px; }
+
+/* ---------- 1. メインビジュアル ---------- */
+/* 写真を上、見出し・ボタンをその下に配置（文字は写真に重ねない） */
+.hero picture {
+  display: block;
+  height: 60vh; height: 60svh; min-height: 340px; max-height: 760px;
+  overflow: hidden;
+  border-radius: 0 0 40px 40px;
+}
+.hero__img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%;   /* スマホは縦長に中央トリミング */
+}
+.hero__inner {
+  padding: 36px 32px 0; text-align: center; color: var(--text);
+}
+.hero__lead {
+  font-family: var(--font-en); font-weight: 700; font-size: 14px; letter-spacing: .2em; color: var(--accent);
+  margin-bottom: 8px;
+}
+.hero__title {
+  font-family: var(--font-heading);
+  /* 37px・1行。画面幅が約420px未満のスマホでは、1行に収まるよう自動で少し小さくなる */
+  font-size: min(37px, calc((100vw - 64px) / 10.4)); font-weight: 700; line-height: 1.4; letter-spacing: .02em;
+  white-space: nowrap;
+}
+.hero__inner .btn-insta { margin-top: 28px; } /* 見出しとボタンの間 */
+
+/* ---------- セクション共通 ---------- */
+.section { padding: 88px 40px; max-width: 1160px; margin: 0 auto; }
+.section__head { text-align: center; margin-bottom: 40px; }
+.section__head .hand-ico { width: 48px; height: 48px; margin: 0 auto 8px; color: var(--text); }
+.section__title--ico { display: inline-flex; align-items: center; gap: 8px; } /* アイコンを見出しの前に並べる */
+.section__title--ico .hand-ico { width: 32px; height: 32px; margin: 0; flex: none; }
+.en-title { font-family: var(--font-en); font-weight: 700; font-size: 14px; letter-spacing: .2em; color: var(--accent); }
+.section__title { font-size: 24px; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+#menuTitle { font-size: 34px; } /* 「メニュー」の見出しだけ +10px */
+.menu__tax { margin-top: 24px; text-align: right; font-size: 13px; color: var(--text-sub); } /* メニュー末尾の税込表記 */
+.section__text { margin-top: 12px; color: var(--text-sub); }
+.note { margin-top: 72px; font-size: 14px; color: var(--text-sub); text-align: center; }
+
+/* ---------- 2. ラテアートコレクション ---------- */
+/* 右→左に流れる一覧（JSで作品を複製してループ。指で触れる／マウスを乗せると一時停止） */
+.marquee {
+  overflow: hidden;
+  margin: 0 -40px;
+  padding: 4px 0 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+}
+.gallery {
+  display: flex; width: max-content;
+  animation: marquee-flow var(--flow-dur, 30s) linear infinite;
+}
+.marquee:hover .gallery,
+.marquee.is-paused .gallery,
+.marquee:has(:focus-visible) .gallery { animation-play-state: paused; }
+@keyframes marquee-flow { to { transform: translateX(-50%); } }
+.gallery__item { flex: 0 0 auto; width: 230px; margin-right: 16px; }
+.gallery__btn {
+  display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
+  border-radius: var(--radius); overflow: hidden;
+  background: var(--bg-deep);
+  box-shadow: 0 6px 18px rgba(90, 70, 54, .10);
+}
+.gallery__btn img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: transform .5s; }
+.gallery__btn:hover img { transform: scale(1.05); }
+.gallery__name { margin-top: 12px; font-size: 17px; font-weight: 700; line-height: 1.5; }
+.gallery__comment { margin-top: 2px; font-size: 16px; line-height: 1.65; color: var(--text-sub); }
+
+/* ---------- 3. メニュー ---------- */
+.menu { background: var(--card); border-radius: 40px; max-width: none; }
+.menu > * { max-width: 960px; margin-left: auto; margin-right: auto; }
+.menu__cat + .menu__cat { margin-top: 56px; }
+.menu__cat-title {
+  display: flex; align-items: baseline; gap: 12px; justify-content: center;
+  font-size: 18px; font-weight: 700; margin-bottom: 20px;
+}
+.menu__cat-title span { font-family: var(--font-en); font-size: 22px; color: var(--accent); }
+/* ラテアートコレクションと同じく、正方形の写真を上に置いたカード（スマホ2列） */
+.menu__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 14px; }
+.menu-card {
+  position: relative;
+  background: var(--bg); border-radius: var(--radius); padding: 0 0 18px;
+  display: flex; flex-direction: column; align-items: flex-start;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(90, 70, 54, .08);
+}
+.menu-card > :not(.menu-card__photo) { margin-left: 14px; margin-right: 14px; }
+.menu-card__photo { width: 100%; aspect-ratio: 1 / 1; margin: 0 0 14px; background: var(--bg-deep); }
+.menu-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+.menu-card__photo--empty {
+  display: grid; place-items: center;
+  font-family: var(--font-en); font-weight: 700; font-size: 13px; letter-spacing: .2em; color: #CDB79D;
+}
+.menu-card__no { font-family: var(--font-en); font-weight: 700; font-size: 26px; line-height: 1; color: var(--line); color: #CDB79D; }
+.menu-card__label {
+  margin-top: 0; padding: 2px 12px; border-radius: 999px;
+  background: var(--pink); color: var(--text);
+  font-family: var(--font-en); font-weight: 700; font-size: 13px; letter-spacing: .08em;
+}
+.menu-card__name { margin-top: 8px; font-size: 17px; font-weight: 700; line-height: 1.5; }
+.menu-card__desc { margin-top: 6px; color: var(--text-sub); line-height: 1.65; }
+.menu-card__price {
+  margin-top: auto; padding-top: 12px; align-self: flex-end;
+  font-family: var(--font-en); font-weight: 700; font-size: 20px;
+}
+
+/* ---------- 4. 店舗情報 ---------- */
+.shop__body { display: grid; gap: 28px; }
+.shop__info { background: var(--card); border-radius: var(--radius); padding: 8px 22px; }
+.shop__info > div { display: grid; grid-template-columns: 5.5em 1fr; gap: 12px; padding: 16px 0; }
+.shop__info > div + div { border-top: 2px dashed var(--line); }
+.shop__info dt { font-weight: 700; }
+.shop__info small { font-size: 14px; color: var(--text-sub); }
+.link-row {
+  display: inline-flex; flex-direction: column; align-items: flex-start; min-height: 44px; text-decoration: none;
+}
+.link-row__text {
+  text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 4px;
+}
+.link-row__hint {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 4px; font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 700;
+}
+.link-row__hint::after { content: "›"; font-size: 18px; line-height: 1; }
+.shop__map { border-radius: var(--radius); overflow: hidden; background: var(--bg-deep); aspect-ratio: 4 / 3; }
+.shop__map iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.cta-mid { padding: 56px 40px 0; text-align: center; } /* メニューと店舗情報の間のボタン */
+.cta { margin-top: 64px; text-align: center; }
+.cta__text { font-size: 18px; font-weight: 700; line-height: 1.7; margin-bottom: 24px; }
+.cta__tag { margin-top: 20px; color: var(--text-sub); }
+
+/* ---------- フッター ---------- */
+.footer { padding: 40px 40px calc(40px + env(safe-area-inset-bottom)); text-align: center; color: var(--text-sub); }
+.cta__logo { margin: 0 auto 8px; width: 176px; height: auto; border-radius: 50%; } /* ロゴ → Instagramボタンの順 */
+.cta__copy { margin-bottom: 40px; color: var(--text-sub); } /* ロゴの下の © 表記 */
+
+/* ---------- ライトボックス ---------- */
+.lightbox {
+  width: min(92vw, 640px); max-height: 92vh; padding: 0; border: 0;
+  border-radius: 28px; background: var(--card); color: var(--text);
+  overflow: visible;
+}
+.lightbox::backdrop { background: rgba(60, 44, 34, .7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.lightbox[open] { animation: pop .25s ease-out; }
+@keyframes pop { from { opacity: 0; transform: scale(.95); } }
+.lightbox__img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 28px 28px 0 0; }
+.lightbox__cap { padding: 16px 64px 20px; text-align: center; font-weight: 500; line-height: 1.6; }
+.lightbox__close, .lightbox__nav button {
+  width: 48px; height: 48px; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--card); box-shadow: 0 2px 10px rgba(60, 44, 34, .2);
+  display: grid; place-items: center;
+}
+.lightbox svg { width: 22px; height: 22px; fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lightbox__close { position: absolute; top: 12px; right: 12px; }
+.lightbox__nav { position: absolute; bottom: 12px; left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; }
+.lightbox__nav button { pointer-events: auto; box-shadow: none; background: transparent; }
+
+/* ---------- タブレット以上 ---------- */
+@media (min-width: 600px) {
+  .gallery__item { width: 260px; margin-right: 24px; }
+  .menu__list { grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
+  .section__title { font-size: 28px; }
+  #menuTitle { font-size: 38px; }
+}
+@media (min-width: 960px) {
+  :root { --header-h: 80px; }
+  .header { padding: 0 32px; }
+  .header__logo img, .menu-btn { width: 60px; height: 60px; }
+  .hero picture { margin: 0 48px; height: 70vh; border-radius: 0 0 56px 56px; }
+  .hero__inner { padding-top: 48px; }
+  .section { padding: 120px 80px; }
+  .marquee { margin: 0 -80px; }
+  .gallery__item { width: 280px; margin-right: 28px; }
+  .menu { margin: 0 48px; padding: 120px 80px; }
+  .menu__list { grid-template-columns: repeat(4, 1fr); }
+  .shop__body { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .shop__map { aspect-ratio: auto; min-height: 360px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* 動きを減らす設定の人には、指で横スクロールする表示に */
+  .marquee { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .gallery__item { scroll-snap-align: center; }
+}
+  </style>
+</head>
+<body>
+
+<!-- ============ ヘッダー ============ -->
+<header class="header" id="top">
+  <a href="#top" class="header__logo" aria-label="Pallet トップへ">
+    <img src="images/logo.png" alt="Latte Art Cafe Pallet" width="56" height="56">
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="ページ内メニュー" hidden>
+  <ul>
+    <li><a href="#collection"><span class="en">Collection</span>ラテアート</a></li>
+    <li><a href="#menu"><span class="en">Menu</span>メニュー</a></li>
+    <li><a href="#shop"><span class="en">Shop</span>店舗情報</a></li>
+  </ul>
+  <!-- ▼ Instagram URL（2か所＋ここ）を差し替え -->
+  <a class="btn-insta btn-insta--small" href="https://www.instagram.com/" target="_blank" rel="noopener">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg>
+    Instagramを見る
+  </a>
+</nav>
+
+<main>
+
+<!-- ============ 1. メインビジュアル ============ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <!-- 店内写真（スマホでは中央を縦長に切り取って表示） -->
+  <picture>
+    <img class="hero__img" src="images/hero.webp" alt="桜の木とペンダントライトが彩る、ピンクを基調にした Pallet の店内" width="1448" height="1086" fetchpriority="high">
+  </picture>
+  <div class="hero__inner">
+    <p class="hero__lead">Latte Art Cafe Pallet</p>
+    <h1 class="hero__title" id="heroTitle">飲むのがもったいない</h1>
+    <a class="btn-insta" href="https://www.instagram.com/" target="_blank" rel="noopener">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg>
+      Instagramを見る
+    </a>
+  </div>
+</section>
+
+<!-- ============ 2. ラテアートコレクション ============ -->
+<section class="section collection" id="collection" aria-labelledby="collectionTitle">
+  <div class="section__head">
+    <p class="en-title">Latte Art Collection</p>
+    <h2 class="section__title" id="collectionTitle">今日はどの子に会いに来る？</h2>
+    <p class="section__text">バリスタが一杯ずつ手描きするラテアート。</p>
+  </div>
+
+  <!-- 作品を増やすときは <li> を複製し、画像・名前・コメントを書き換えてください -->
+  <ul class="gallery">
+    <li class="gallery__item">
+      <button class="gallery__btn" type="button" data-full="images/latte-01.webp" data-caption="ハートラテ — まずはここから。王道のまんまるハート。">
+        <img src="images/latte-01.webp" alt="大きなハートと小さなハートを散りばめた、立体のハートのラテアート" width="600" height="600" loading="lazy" decoding="async">
+      </button>
+      <h3 class="gallery__name">ハートラテ</h3>
+      <p class="gallery__comment">まずはここから。王道のまんまるハート。</p>
+    </li>
+    <li class="gallery__item">
+      <button class="gallery__btn" type="button" data-full="images/latte-05.webp" data-caption="くまさん — ほっぺの色はその日によって少しずつ違います。">
+        <img src="images/latte-05.webp" alt="カップから顔と前足をのぞかせた、立体のくまのラテアート" width="600" height="600" loading="lazy" decoding="async">
+      </button>
+      <h3 class="gallery__name">くまさん</h3>
+      <p class="gallery__comment">ほっぺの色はその日によって少しずつ違います。</p>
+    </li>
+    <li class="gallery__item">
+      <button class="gallery__btn" type="button" data-full="images/latte-06.webp" data-caption="ねこ — 目が合ったら、もう飲めない。">
+        <img src="images/latte-06.webp" alt="カップから顔と前足をのぞかせた、立体のねこのラテアート" width="600" height="600" loading="lazy" decoding="async">
+      </button>
+      <h3 class="gallery__name">ねこ</h3>
+      <p class="gallery__comment">目が合ったら、もう飲めない。</p>
+    </li>
+    <li class="gallery__item">
+      <button class="gallery__btn" type="button" data-full="images/latte-08.webp" data-caption="Birth Day — ろうそくを灯して、特別な日をお祝い。">
+        <img src="images/latte-08.webp" alt="ホイップといちご、Happy Birthday のクッキーとろうそくを飾ったバースデーラテ" width="600" height="600" loading="lazy" decoding="async">
+      </button>
+      <h3 class="gallery__name">Birth Day</h3>
+      <p class="gallery__comment">ろうそくを灯して、特別な日をお祝い。</p>
+    </li>
+    <li class="gallery__item">
+      <button class="gallery__btn" type="button" data-full="images/latte-09.webp" data-caption="Christmas — 星をてっぺんに飾った、ツリーの一杯。※12月限定">
+        <img src="images/latte-09.webp" alt="星のクッキーと赤や金の飾りを乗せた、ツリーの形のクリスマスラテ" width="600" height="600" loading="lazy" decoding="async">
+      </button>
+      <h3 class="gallery__name">Christmas</h3>
+      <p class="gallery__comment">星をてっぺんに飾った、ツリーの一杯。<br>※12月限定</p>
+    </li>
+  </ul>
+  <p class="note">※ 絵柄はご注文時にスタッフへお伝えください。</p>
+</section>
+
+<!-- ============ 3. メニュー ============ -->
+<section class="section menu" id="menu" aria-labelledby="menuTitle">
+  <div class="section__head">
+    <p class="en-title">Menu</p>
+    <h2 class="section__title" id="menuTitle">メニュー</h2>
+  </div>
+
+  <div class="menu__cat">
+    <h3 class="menu__cat-title"><span>Drink</span>ドリンク</h3>
+    <ol class="menu__list">
+      <li class="menu-card">
+        <figure class="menu-card__photo"><img src="images/menu-01.webp?v=2" alt="星の形を描いたカフェラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <span class="menu-card__label">Latte Art</span>
+        <h4 class="menu-card__name">カフェラテ</h4>
+        <p class="menu-card__desc">エスプレッソとなめらかなミルク。お好きな絵柄を選べます。</p>
+        <p class="menu-card__price">¥650</p>
+      </li>
+      <li class="menu-card">
+        <figure class="menu-card__photo"><img src="images/menu-02.webp" alt="カップから顔と前足をのぞかせた、立体のねこの3Dアートラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <span class="menu-card__label">Latte Art</span>
+        <h4 class="menu-card__name">3Dアートラテ</h4>
+        <p class="menu-card__desc">カップからひょっこり顔を出す、立体のくまやねこ。</p>
+        <p class="menu-card__price">¥880</p>
+      </li>
+      <li class="menu-card">
+        <figure class="menu-card__photo"><img src="images/menu-03.webp" alt="リーフ模様を描いた抹茶ラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <span class="menu-card__label">Tea Latte</span>
+        <h4 class="menu-card__name">抹茶ラテ</h4>
+        <p class="menu-card__desc">深い緑に白いアートが映える、ほろ苦い一杯。</p>
+        <p class="menu-card__price">¥700</p>
+      </li>
+      <li class="menu-card">
+        <figure class="menu-card__photo"><img src="images/menu-04.webp" alt="子犬の顔と前足を描いたほうじ茶ラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <span class="menu-card__label">Tea Latte</span>
+        <h4 class="menu-card__name">ほうじ茶ラテ</h4>
+        <p class="menu-card__desc">香ばしくてやさしい甘さ。カフェインが気になる方にも。</p>
+        <p class="menu-card__price">¥680</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="menu__cat">
+    <h3 class="menu__cat-title"><span>Food</span>フード</h3>
+    <ol class="menu__list">
+      <li class="menu-card">
+        <figure class="menu-card__photo"><img src="images/menu-05.webp" alt="くまのクッキーと肉球の粉糖を飾ったバスクチーズケーキ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <span class="menu-card__label">Sweets</span>
+        <h4 class="menu-card__name">バスクチーズケーキ</h4>
+        <p class="menu-card__desc">こんがり表面と、とろける中身。ラテとの相性抜群です。</p>
+        <p class="menu-card__price">¥580</p>
+      </li>
+      <li class="menu-card">
+        <figure class="menu-card__photo"><img src="images/menu-06.webp" alt="くまの形のホイップクリームといちごを乗せた、2段重ねのふわふわパンケーキ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <span class="menu-card__label">Sweets</span>
+        <h4 class="menu-card__name">ふわふわパンケーキ</h4>
+        <p class="menu-card__desc">厚さ3cmの2段重ね。ホイップと季節のフルーツを添えて。</p>
+        <p class="menu-card__price">¥1,200</p>
+      </li>
+    </ol>
+  </div>
+  <p class="menu__tax">価格は全て税込価格です</p>
+</section>
+
+<!-- ============ Instagramボタン（メニューと店舗情報の間） ============ -->
+<div class="cta-mid">
+  <a class="btn-insta" href="https://www.instagram.com/" target="_blank" rel="noopener">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg>
+    Instagramを見る
+  </a>
+</div>
+
+<!-- ============ 4. 店舗情報（最後にロゴ・©表記・Instagramボタンのフッター部分） ============ -->
+<section class="section shop" id="shop" aria-labelledby="shopTitle">
+  <div class="section__head">
+    <p class="en-title">Shop</p>
+    <h2 class="section__title section__title--ico" id="shopTitle"><svg class="hand-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42s-13-12-13-23a13 13 0 0 1 26 0c0 11-13 23-13 23z"/><circle cx="24" cy="19" r="4.5"/></svg>店舗情報</h2>
+  </div>
+
+  <div class="shop__body">
+    <dl class="shop__info">
+      <div><dt>店名</dt><dd>Latte Art Cafe Pallet</dd></div>
+      <div>
+        <dt>住所</dt>
+        <!-- ▼ 住所を差し替える場合、表示テキストと href の query= を両方変更 -->
+        <dd><a class="link-row" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%8D%97" target="_blank" rel="noopener"><span class="link-row__text">〒000-0000 東京都〇〇区〇〇 1-2-3 〇〇ビル1F</span><span class="link-row__hint">地図アプリで開く</span></a></dd>
+      </div>
+      <div><dt>アクセス</dt><dd>〇〇駅から徒歩1分</dd></div>
+      <div><dt>営業時間</dt><dd>10:00〜20:00<br><small>（L.O. 19:30）</small></dd></div>
+      <div><dt>定休日</dt><dd>毎週水曜日（祝日の場合は営業）</dd></div>
+      <div>
+        <dt>電話番号</dt>
+        <dd><a class="link-row" href="tel:0300000000"><span class="link-row__text">03-0000-0000</span><span class="link-row__hint">タップで発信</span></a></dd>
+      </div>
+    </dl>
+
+    <div class="shop__map">
+      <!-- ▼ Googleマップ：q= を店舗住所に差し替え（または Googleマップの「共有 → 地図を埋め込む」の src を貼り付け） -->
+      <iframe src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%8D%97&amp;output=embed" title="Pallet の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <div class="cta">
+    <img class="cta__logo" src="images/logo-footer.jpg" alt="Latte Art Cafe Pallet" width="176" height="176" loading="lazy">
+    <p class="cta__copy"><small>&copy; 2026 Latte Art Cafe Pallet</small></p>
+    <p class="cta__text">新作アートや空席情報は<br>Instagramで毎日更新中</p>
+    <a class="btn-insta" href="https://www.instagram.com/" target="_blank" rel="noopener">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg>
+      Instagramを見る
+    </a>
+    <p class="cta__tag">#パレットラテ で投稿</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ラテアート拡大表示（ライトボックス） ============ -->
+<dialog class="lightbox" id="lightbox" aria-label="ラテアートの拡大表示">
+  <button class="lightbox__close" type="button" aria-label="閉じる">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <figure>
+    <img class="lightbox__img" src="" alt="">
+    <figcaption class="lightbox__cap"></figcaption>
+  </figure>
+  <div class="lightbox__nav">
+    <button type="button" class="lightbox__prev" aria-label="前の作品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="lightbox__next" aria-label="次の作品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+
+<!-- ============ JavaScript（ハンバーガーメニュー・流れるギャラリー・拡大表示） ============ -->
+<script>
+/* Latte Art Cafe Pallet — main.js */
+(() => {
+  // ---------- ヘッダー：スクロールで背景を付ける ----------
+  const header = document.querySelector('.header');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ---------- ハンバーガーメニュー ----------
+  const btn = document.getElementById('menuBtn');
+  const drawer = document.getElementById('drawer');
+
+  const openMenu = () => {
+    drawer.hidden = false;
+    requestAnimationFrame(() => drawer.classList.add('is-open'));
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-label', 'メニューを閉じる');
+    document.body.style.overflow = 'hidden';
+  };
+  const closeMenu = () => {
+    drawer.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'メニューを開く');
+    document.body.style.overflow = '';
+    setTimeout(() => { if (!drawer.classList.contains('is-open')) drawer.hidden = true; }, 300);
+  };
+  btn.addEventListener('click', () => (btn.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu()));
+  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') closeMenu();
+  });
+
+  // ---------- ラテアートコレクション：右から左へ流れるループ表示 ----------
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gallery = document.querySelector('.gallery');
+  const items = [...gallery.querySelectorAll('.gallery__btn')]; // 元の作品（拡大表示で使用）
+
+  const marquee = document.createElement('div');
+  marquee.className = 'marquee';
+  gallery.before(marquee);
+  marquee.appendChild(gallery);
+
+  if (!reduceMotion) { // 動きを控える設定なら複製せず、横スクロールのみ
+    const originals = [...gallery.children];
+    // 画面幅より短いと隙間が出るので、足りるまで複製（複製分は読み上げ・Tab移動の対象外）
+    const oneSet = gallery.scrollWidth;
+    const sets = Math.min(6, Math.max(1, Math.ceil(window.innerWidth / oneSet)));
+    for (let s = 1; s < sets * 2; s++) {
+      originals.forEach((li, i) => {
+        const clone = li.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        const cloneBtn = clone.querySelector('.gallery__btn');
+        cloneBtn.tabIndex = -1;
+        cloneBtn.dataset.index = i;
+        gallery.appendChild(clone);
+      });
+    }
+    gallery.style.setProperty('--flow-dur', `${originals.length * sets * 6}s`); // 1作品あたり約6秒（数字を小さくすると速くなる）
+
+    // スマホ：触れている間は止める
+    marquee.addEventListener('touchstart', () => marquee.classList.add('is-paused'), { passive: true });
+    marquee.addEventListener('touchend', () => marquee.classList.remove('is-paused'));
+    marquee.addEventListener('touchcancel', () => marquee.classList.remove('is-paused'));
+  }
+
+  // ---------- ラテアート拡大表示 ----------
+  const box = document.getElementById('lightbox');
+  const boxImg = box.querySelector('.lightbox__img');
+  const boxCap = box.querySelector('.lightbox__cap');
+  let current = 0;
+
+  const show = (i) => {
+    current = (i + items.length) % items.length;
+    const item = items[current];
+    boxImg.src = item.dataset.full;
+    boxImg.alt = item.querySelector('img').alt;
+    boxCap.textContent = item.dataset.caption;
+  };
+
+  // 複製分をタップしても、対応する元の作品を開く
+  gallery.querySelectorAll('.gallery__btn').forEach((btn) => btn.addEventListener('click', () => {
+    show(btn.dataset.index !== undefined ? Number(btn.dataset.index) : items.indexOf(btn));
+    if (typeof box.showModal === 'function') box.showModal();
+    else box.setAttribute('open', '');
+  }));
+
+  const closeBox = () => (box.close ? box.close() : box.removeAttribute('open'));
+  box.querySelector('.lightbox__close').addEventListener('click', closeBox);
+  box.querySelector('.lightbox__prev').addEventListener('click', () => show(current - 1));
+  box.querySelector('.lightbox__next').addEventListener('click', () => show(current + 1));
+  box.addEventListener('click', (e) => { if (e.target === box) closeBox(); }); // 背景タップで閉じる
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+
+  // スワイプで前後へ
+  let startX = null;
+  box.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+})();
+</script>
+</body>
+</html>
