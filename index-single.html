@@ -187,6 +187,9 @@ button { font: inherit; color: inherit; }
 .menu__tax { margin-top: 24px; text-align: right; font-size: 13px; color: var(--text-sub); } /* メニュー末尾の税込表記 */
 .section__text { margin-top: 12px; color: var(--text-sub); }
 .note { margin-top: 72px; font-size: 14px; color: var(--text-sub); text-align: center; }
+/* ラテアートの説明文と注意書きは、スマホでも1行に収まるよう画面幅に合わせて少し小さくなる（PCでは元の大きさ） */
+.collection .section__text { font-size: min(16px, calc((100vw - 80px) / 21.2)); white-space: nowrap; }
+.collection .note { font-size: min(14px, calc((100vw - 80px) / 23.8)); white-space: nowrap; }
 
 /* ---------- 2. ラテアートコレクション ---------- */
 /* 右→左に流れる一覧（JSで作品を複製してループ。指で触れる／マウスを乗せると一時停止） */
