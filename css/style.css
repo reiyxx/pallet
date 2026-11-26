@@ -139,8 +139,8 @@ button { font: inherit; color: inherit; }
 .hero__title {
   font-family: var(--font-heading);
   color: var(--heading); /* メイン見出しの文字色（こげ茶。ほかの見出しとそろえる） */
-  /* どの画面幅でも、1行にギリギリ収まる最大の大きさ（画面幅に合わせて自動で変わる） */
-  font-size: calc((100vw - 64px) / 11.5); font-weight: 700; line-height: 1.3; letter-spacing: .02em;
+  /* 38px・1行。スマホでは左右に約56pxずつ余白が残るよう、画面幅に合わせて自動で小さくなる */
+  font-size: min(38px, calc((100vw - 112px) / 11.5)); font-weight: 700; line-height: 1.3; letter-spacing: .02em;
   white-space: nowrap;
 }
 .hero__inner .section__text { font-size: 20px; margin-top: 24px; } /* 見出し下の説明文（20px・見出しとの間は2倍） */
