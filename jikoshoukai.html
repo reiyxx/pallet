@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自己紹介</title>
+
+  <!-- =====================================================
+       ここから CSS（見た目）
+       色・大きさ・配置など「どう見えるか」を決める部分です。
+       ===================================================== -->
+  <style>
+    /* ページ全体の基本設定 */
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+      background: #f6f3ee;      /* 背景色（やさしいベージュ） */
+      color: #333;              /* 文字の色 */
+      line-height: 1.8;         /* 行の間隔 */
+    }
+
+    /* 中央の白いカード */
+    .card {
+      max-width: 560px;
+      margin: 60px auto;
+      padding: 40px 32px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    /* 丸いアイコン（顔写真の代わり） */
+    .avatar {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: #ffd8a8;
+      font-size: 56px;
+      line-height: 110px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .job {
+      margin: 4px 0 24px;
+      color: #888;
+      font-size: 14px;
+    }
+
+    /* 挨拶の文章 */
+    #greeting {
+      min-height: 1.8em;        /* 文が変わってもガタつかないように高さを確保 */
+      font-size: 20px;
+      font-weight: bold;
+      color: #e8590c;
+    }
+
+    /* ボタン */
+    button {
+      margin-top: 12px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 999px;     /* 角を丸くしてカプセル型に */
+      background: #e8590c;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;          /* マウスを乗せると指マークに */
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    /* マウスを乗せたとき */
+    button:hover {
+      background: #d9480f;
+      transform: scale(1.05);
+    }
+
+    /* プロフィールの項目リスト */
+    .profile {
+      margin-top: 32px;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+
+    .profile li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .profile strong {
+      display: inline-block;
+      width: 7.5em;
+      color: #e8590c;
+    }
+  </style>
+  <!-- ===== CSS（見た目）ここまで ===== -->
+</head>
+
+<body>
+  <!-- =====================================================
+       ここから HTML（構造）
+       「何が書いてあるか」、つまり文章や部品の並びを決める部分です。
+       ===================================================== -->
+  <main class="card">
+    <div class="avatar">🙂</div>
+    <h1>山田 たろう</h1>
+    <p class="job">Web制作を勉強中</p>
+
+    <!-- この文がボタンで切り替わります（id="greeting" が目印） -->
+    <p id="greeting">こんにちは！</p>
+    <button id="greet-button">挨拶を変える</button>
+
+    <ul class="profile">
+      <li><strong>出身</strong>東京都</li>
+      <li><strong>趣味</strong>カフェめぐり・写真</li>
+      <li><strong>好きな食べ物</strong>カレー</li>
+      <li><strong>ひとこと</strong>自分でサイトを作れるようになりたいです！</li>
+    </ul>
+  </main>
+  <!-- ===== HTML（構造）ここまで ===== -->
+
+
+  <!-- =====================================================
+       ここから JavaScript（動き）
+       「ボタンを押したら何が起きるか」など、動作を決める部分です。
+       ===================================================== -->
+  <script>
+    // 順番に表示する挨拶の一覧
+    const greetings = [
+      "こんにちは！",
+      "Hello!",
+      "ニーハオ！",
+      "Bonjour!",
+      "よろしくお願いします！"
+    ];
+
+    // いま何番目の挨拶を表示しているか（0 から数えます）
+    let index = 0;
+
+    // HTMLの中から、挨拶の文とボタンを id で探してくる
+    const greetingText = document.getElementById("greeting");
+    const greetButton  = document.getElementById("greet-button");
+
+    // ボタンが押されたときの動き
+    greetButton.addEventListener("click", function () {
+      index = index + 1;                 // 次の番号へ
+      if (index >= greetings.length) {   // 最後まで行ったら
+        index = 0;                       // 最初に戻る
+      }
+      greetingText.textContent = greetings[index]; // 文を書きかえる
+    });
+  </script>
+  <!-- ===== JavaScript（動き）ここまで ===== -->
+</body>
+</html>

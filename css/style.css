@@ -205,7 +205,7 @@ button { font: inherit; color: inherit; }
 }
 .menu__cat-title span { font-family: var(--font-en); font-size: min(22px, calc(var(--h1-size) * .8)); color: var(--accent); }
 /* ラテアートコレクションと同じく、正方形の写真を上に置いたカード（スマホ2列） */
-.menu__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 14px; }
+.menu__list { display: grid; grid-template-columns: 1fr; gap: 32px; } /* スマホは1列 */
 .menu-card {
   position: relative;
   background: var(--bg); border-radius: var(--radius); padding: 0 0 18px;
