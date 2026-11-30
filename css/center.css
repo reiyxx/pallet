@@ -1,0 +1,136 @@
+/* =========================================================
+   Latte Art Cafe Pallet — center.css（中央1列レイアウト）
+   index-center.html で、style.css のあとに読み込んでいます。
+   色・文字・ボタンなどの見た目は style.css のまま使い、
+   ここでは「並べ方（レイアウト）」だけを決めています。
+
+   スマホファースト：
+     ① まずスマホ用を書く（@media なし）
+     ② 画面が広くなったら @media (min-width: ○○px) で少しずつ足していく
+        ・600px 以上 … タブレット：本文を中央の600px幅・1列にまとめる
+        ・1024px 以上 … PC：左の余白に固定メニュー、左右の余白に動く飾り
+   大事な Instagram ボタンは、どの画面でも本文の列の中央に置きます。
+   ========================================================= */
+
+
+/* ---------- ① スマホ（基本）：ふつうの縦1列 ----------
+   スマホの見た目は style.css のままで、縦1列になっています。
+   PCだけで使う「固定メニュー」と「背景の飾り」は隠しておきます。 */
+.side-nav,
+.bg-deco { display: none; }
+
+
+/* ---------- ② タブレット以上（600px〜）：本文を中央の600px幅・1列に ---------- */
+@media (min-width: 600px) {
+  :root {
+    --col: 600px;          /* 本文の列の幅 */
+    --section-x: 40px;     /* 列の中の左右の余白 */
+    --section-y: 88px;     /* セクションの上下の余白 */
+    --h1-size: 42px;       /* メイン見出し：600pxの列に1行で収まる大きさ */
+  }
+
+  /* 本文（main）を600px幅にして、画面のまん中に置く */
+  main { max-width: var(--col); margin: 0 auto; }
+
+  /* メイン写真：列の幅いっぱい。高さは固定して、横に広い画面でも間延びしない */
+  .hero picture { margin: 0; height: 420px; min-height: 0; max-height: none; }
+  .hero__inner { padding-top: 72px; }
+
+  /* ラテアートの一覧：列の中で2つ半ほど見える大きさ */
+  .gallery__item { width: 220px; margin-right: 20px; }
+
+  /* メニュー：列の中で1列に並べる（style.css のタブレット・PC用の2列を打ち消す） */
+  .menu { margin: 0; }
+  .menu > * { max-width: none; }
+  .menu__list { grid-template-columns: 1fr; gap: 40px; max-width: none; margin: 0; }
+  .menu-card__photo { aspect-ratio: 1 / 1; }
+
+  /* 店舗情報：情報と地図を縦に並べる（style.css のPC用の左右2つ並びを打ち消す） */
+  .shop__body { grid-template-columns: 1fr; }
+  .shop__map { aspect-ratio: 4 / 3; min-height: 0; }
+}
+
+
+/* ---------- ③ PC（1024px〜）：左右の余白に固定メニューと動く飾り ---------- */
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 24px;                          /* 上のヘッダーを消すので、ページ内リンクで止まる位置を調整 */
+    --gutter: calc(50vw - var(--col) / 2);     /* 左右の余白1つ分の幅 */
+  }
+
+  /* ページの外側を少し濃い色にして、本文の列を浮かび上がらせる */
+  body { background: var(--bg-deep); }
+  main {
+    position: relative; z-index: 1;            /* 飾りより手前に */
+    background: var(--bg);
+    box-shadow: 0 0 40px rgba(90, 70, 54, .06);
+  }
+
+  /* スマホ・タブレット用のヘッダー（ロゴと≡ボタン）は、左の固定メニューがあるので隠す */
+  .header,
+  .drawer { display: none !important; }
+
+  /* --- 固定メニュー：左の余白のまん中に、スクロールしても止まったまま --- */
+  .side-nav {
+    display: flex; flex-direction: column; align-items: center; gap: 32px;
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 2;
+    width: var(--gutter);
+    justify-content: center;
+  }
+  .side-nav__logo img {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: #fff; box-shadow: 0 2px 10px rgba(90, 70, 54, .15);
+  }
+  .side-nav ul { width: 150px; }
+  .side-nav li + li { border-top: 2px dashed var(--line); }
+  .side-nav a { text-decoration: none; }
+  .side-nav li a {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 14px 0; font-size: 16px; font-weight: 500;
+    transition: color .2s;
+  }
+  .side-nav li a:hover { color: var(--accent); }
+  .side-nav .en { font-family: var(--font-en); font-size: 12px; letter-spacing: .15em; color: var(--muted); }
+
+  /* --- 背景の飾り：左右の余白で、水玉とキラキラがゆっくりふわふわ動く --- */
+  .bg-deco {
+    display: block;
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none; overflow: hidden;
+  }
+  .deco {
+    position: absolute;
+    animation: deco-float var(--dur, 18s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  .deco--dot { border-radius: 50%; background: var(--sub); opacity: .55; }
+  .deco--star {
+    background: #E8A3B4; opacity: .6;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  /* 1つずつの位置・大きさ・動く速さ（left/right は左右の余白の幅を基準にした割合） */
+  .d1  { left:  calc(var(--gutter) * .12); top: 10%; width: 96px; height: 96px; --dur: 20s; }
+  .d2  { left:  calc(var(--gutter) * .70); top: 22%; width: 22px; height: 22px; --dur: 14s; --delay: -3s; }
+  .d3  { left:  calc(var(--gutter) * .50); top: 76%; width: 64px; height: 64px; --dur: 22s; --delay: -8s; }
+  .d4  { left:  calc(var(--gutter) * .18); top: 88%; width: 16px; height: 16px; --dur: 16s; --delay: -5s; }
+  .d10 { left:  calc(var(--gutter) * .80); top: 62%; width: 28px; height: 28px; --dur: 18s; --delay: -11s; background: #F2B8C6; opacity: .4; }
+  .d5  { right: calc(var(--gutter) * .18); top: 16%; width: 112px; height: 112px; --dur: 24s; --delay: -6s; }
+  .d6  { right: calc(var(--gutter) * .62); top: 38%; width: 26px; height: 26px; --dur: 15s; --delay: -2s; }
+  .d7  { right: calc(var(--gutter) * .45); top: 64%; width: 44px; height: 44px; --dur: 19s; --delay: -9s; background: #F2B8C6; opacity: .4; }
+  .d8  { right: calc(var(--gutter) * .24); top: 84%; width: 18px; height: 18px; --dur: 13s; --delay: -4s; }
+  .d9  { right: calc(var(--gutter) * .74); top: 6%;  width: 24px; height: 24px; --dur: 17s; --delay: -7s; }
+}
+
+/* 飾りの動き：上下左右に少しずつ、ゆっくり行ったり来たり */
+@keyframes deco-float {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  33%  { transform: translate(10px, -22px) rotate(8deg); }
+  66%  { transform: translate(-8px, -10px) rotate(-6deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* 「視差効果を減らす」設定の人には、飾りを動かさない（置いたまま） */
+@media (prefers-reduced-motion: reduce) {
+  .deco { animation: none; }
+}
