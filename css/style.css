@@ -10,11 +10,25 @@
   --text: #5A411A;        /* 見出し以外の文字の色 */
   --text-sub: #5A411A;    /* 補足の文字も同じ色に統一 */
   --line: #E4D7C5;
-  --accent: #D9776B;      /* ゴールボタン色（テラコッタピンク） */
+  --accent: #D9776B;      /* 英語の小見出し・リンクの色（テラコッタピンク） */
   --accent-deep: #C4605A;
-  --pink: #F2C9C2;
-  --radius: 24px;
-  --radius-s: 16px;
+  --pink: #F2C9C2;        /* ラベル・下線の色 */
+
+  /* ===== デザインのルール（ここを変えると、ページ全体が同じように変わります） ===== */
+  /* ボタン：色と大きさはすべて同じ */
+  --btn-bg: #FAC0D1;      /* ボタンの色（淡いピンク） */
+  --btn-shadow: #E89AB0;  /* ボタンの下の影の色 */
+  /* 角丸：3種類だけ使う */
+  --radius: 24px;         /* カード・写真・地図・拡大表示 */
+  --radius-l: 40px;       /* 大きな面（メイン写真・メニューの背景） */
+  --radius-pill: 999px;   /* ボタン・ラベル（カプセル型） */
+  /* 見出しの大きさ：h1 > h2 > h3 > 名前 の順。スマホでは h1 に合わせて小さくなる */
+  --h2-size: min(28px, calc(var(--h1-size) * .85));  /* セクションの見出し（PC 28px） */
+  --h3-size: min(22px, calc(var(--h1-size) * .8));   /* 「ドリンク」「フード」（PC 22px） */
+  --name-size: 17px;                                 /* 作品名・商品名 */
+  /* セクションの余白 */
+  --section-y: 88px;      /* 上下（PCは120px） */
+  --section-x: 20px;      /* 左右（タブレット40px・PC80px） */
   --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
   --font-en: "Quicksand", "Zen Maru Gothic", sans-serif;
   --font-heading: "Noto Sans JP", "Hiragino Sans", "Meiryo", sans-serif; /* メイン見出し用 */
@@ -104,20 +118,19 @@ button { font: inherit; color: inherit; }
 .drawer .en { font-family: var(--font-en); font-size: 13px; color: var(--accent); letter-spacing: .15em; }
 
 /* ---------- ボタン（ゴール） ---------- */
-/* Instagramボタン（3か所共通：淡いピンク #FAC0D1。白文字だと読みにくいため文字はこげ茶） */
+/* Instagramボタン（4か所すべて同じ色・同じ大きさ。色は :root の --btn-bg。白文字だと読みにくいため文字はこげ茶） */
 .btn-insta {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 60px; min-width: 260px; padding: 14px 32px;
-  border-radius: 999px;
-  background: #FAC0D1; color: var(--text);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg); color: var(--text);
   font-size: 18px; font-weight: 700; letter-spacing: .08em; text-decoration: none;
-  box-shadow: 0 6px 0 #E89AB0, 0 10px 24px rgba(232, 154, 176, .35);
+  box-shadow: 0 6px 0 var(--btn-shadow), 0 10px 24px rgba(232, 154, 176, .35);
   transition: transform .15s, box-shadow .15s;
 }
 .btn-insta .ico { width: 26px; height: 26px; }
 .btn-insta:hover { transform: translateY(-2px); }
-.btn-insta:active { transform: translateY(4px); box-shadow: 0 2px 0 #E89AB0, 0 4px 12px rgba(232, 154, 176, .3); }
-.btn-insta--small { min-width: 240px; min-height: 56px; font-size: 16px; }
+.btn-insta:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--btn-shadow), 0 4px 12px rgba(232, 154, 176, .3); }
 
 /* ---------- 1. メインビジュアル ---------- */
 /* 写真を上、見出し・ボタンをその下に配置（文字は写真に重ねない） */
@@ -125,14 +138,14 @@ button { font: inherit; color: inherit; }
   display: block;
   height: 60vh; height: 60svh; min-height: 340px; max-height: 760px;
   overflow: hidden;
-  border-radius: 0 0 40px 40px;
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
 }
 .hero__img {
   width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 50%;   /* スマホは縦長に中央トリミング */
 }
 .hero__inner {
-  padding: 72px 32px 0; /* 写真と見出しの間（2倍） */ text-align: center; color: var(--text);
+  padding: 72px var(--section-x) 0; /* 写真と見出しの間（2倍） */ text-align: center; color: var(--text);
 }
 .hero__lead {
   font-family: var(--font-en); font-weight: 700; font-size: 14px; letter-spacing: .2em; color: var(--accent);
@@ -149,15 +162,14 @@ button { font: inherit; color: inherit; }
 .hero__inner .btn-insta { margin-top: 56px; } /* 見出しとボタンの間（2倍） */
 
 /* ---------- セクション共通 ---------- */
-.section { padding: 88px 40px; max-width: 1160px; margin: 0 auto; }
+.section { padding: var(--section-y) var(--section-x); max-width: 1160px; margin: 0 auto; }
 .section__head { text-align: center; margin-bottom: 40px; }
 .section__head .hand-ico { width: 48px; height: 48px; margin: 0 auto 8px; color: var(--text); }
 .section__title--ico { display: inline-flex; align-items: center; gap: 8px; } /* アイコンを見出しの前に並べる */
 .section__title--ico .hand-ico { width: 32px; height: 32px; margin: 0; flex: none; }
 .en-title { font-family: var(--font-en); font-weight: 700; font-size: 14px; letter-spacing: .2em; color: var(--accent); }
-/* h2はスマホでもh1より大きくならないよう、h1に合わせて小さくなる（h1 → h2 → h3 の順） */
-.section__title { font-size: min(24px, calc(var(--h1-size) * .85)); font-weight: 700; line-height: 1.5; margin-top: 4px; }
-#menuTitle { font-size: min(34px, calc(var(--h1-size) * .95)); } /* 「メニュー」はほかのh2より大きく、h1よりは小さく */
+/* セクションの見出しは、すべて同じ大きさ（--h2-size） */
+.section__title { font-size: var(--h2-size); font-weight: 700; line-height: 1.5; margin-top: 4px; }
 .menu__tax { margin-top: 24px; text-align: center; font-size: 13px; color: var(--text-sub); } /* メニュー末尾の税込表記（ほかの見出しと同じ中央にそろえる＝整列） */
 .section__text { margin-top: 12px; color: var(--text-sub); }
 .note { margin-top: 20px; font-size: 14px; color: var(--text-sub); text-align: center; } /* 写真のすぐ下に置いて、写真の注意書きだとわかるように（近接） */
@@ -169,7 +181,7 @@ button { font: inherit; color: inherit; }
 /* 右→左に流れる一覧（JSで作品を複製してループ。指で触れる／マウスを乗せると一時停止） */
 .marquee {
   overflow: hidden;
-  margin: 0 -40px;
+  margin: 0 calc(var(--section-x) * -1); /* セクションの左右の余白を打ち消して、画面の端まで流す */
   padding: 4px 0 16px;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
           mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
@@ -192,19 +204,19 @@ button { font: inherit; color: inherit; }
 }
 .gallery__btn img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: transform .5s; }
 .gallery__btn:hover img { transform: scale(1.05); }
-.gallery__name { margin-top: 12px; font-size: 17px; font-weight: 700; line-height: 1.5; }
+.gallery__name { margin-top: 12px; font-size: var(--name-size); font-weight: 700; line-height: 1.5; }
 .gallery__comment { margin-top: 4px; /* 作品名との間（元の2倍） */ font-size: 16px; line-height: 1.65; color: var(--text-sub); }
 
 /* ---------- 3. メニュー ---------- */
-.menu { background: var(--card); border-radius: 40px; max-width: none; }
+.menu { background: var(--card); border-radius: var(--radius-l); max-width: none; }
 .menu > * { max-width: 960px; margin-left: auto; margin-right: auto; }
 .menu__cat + .menu__cat { margin-top: 56px; }
 .menu__cat-title {
   display: flex; align-items: baseline; gap: 12px; justify-content: center;
-  font-size: 22px; font-weight: 700; margin-bottom: 24px;
+  font-size: var(--h3-size); font-weight: 700; margin-bottom: 24px;
   padding-bottom: 12px; border-bottom: 1px dashed var(--line); /* 商品名より大きく＋下線で、上の見出しだとわかるように（対比） */
 }
-.menu__cat-title span { font-family: var(--font-en); font-size: min(22px, calc(var(--h1-size) * .8)); color: var(--accent); }
+.menu__cat-title span { font-family: var(--font-en); font-size: var(--h3-size); color: var(--accent); }
 /* ラテアートコレクションと同じく、正方形の写真を上に置いたカード（スマホ2列） */
 .menu__list { display: grid; grid-template-columns: 1fr; gap: 32px; } /* スマホは1列 */
 .menu-card {
@@ -223,11 +235,11 @@ button { font: inherit; color: inherit; }
 }
 .menu-card__no { font-family: var(--font-en); font-weight: 700; font-size: 26px; line-height: 1; color: var(--line); color: #CDB79D; }
 .menu-card__label {
-  margin-top: 0; padding: 2px 12px; border-radius: 999px;
+  margin-top: 0; padding: 2px 12px; border-radius: var(--radius-pill);
   background: var(--pink); color: var(--text);
   font-family: var(--font-en); font-weight: 700; font-size: 13px; letter-spacing: .08em;
 }
-.menu-card__name { margin-top: 8px; font-size: 17px; font-weight: 700; line-height: 1.5; }
+.menu-card__name { margin-top: 8px; font-size: var(--name-size); font-weight: 700; line-height: 1.5; }
 .menu-card__desc { margin-top: 12px; /* 商品名との間（元の2倍） */ color: var(--text-sub); line-height: 1.65; }
 .menu-card__price {
   margin-top: auto; padding-top: 12px; align-self: flex-end;
@@ -255,13 +267,13 @@ button { font: inherit; color: inherit; }
 .shop__map { border-radius: var(--radius); overflow: hidden; background: var(--bg-deep); aspect-ratio: 4 / 3; }
 .shop__map iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-.cta-mid { padding: 56px 40px 0; text-align: center; } /* メニューと店舗情報の間のボタン */
+.cta-mid { padding: 56px var(--section-x) 0; text-align: center; } /* メニューと店舗情報の間のボタン */
 .cta { margin-top: 64px; text-align: center; }
 .cta__text { font-size: 18px; font-weight: 700; line-height: 1.7; margin-bottom: 24px; }
 .cta__tag { margin-top: 20px; color: var(--text-sub); }
 
 /* ---------- フッター ---------- */
-.footer { padding: 40px 40px calc(40px + env(safe-area-inset-bottom)); text-align: center; color: var(--text-sub); }
+.footer { padding: 40px var(--section-x) calc(40px + env(safe-area-inset-bottom)); text-align: center; color: var(--text-sub); }
 /* いちばん下：ボタン → ロゴ → © の順に縦並び */
 .cta__logo { margin: 48px auto 0; width: 176px; height: auto; border-radius: 50%; }
 .cta__copy { margin-top: 8px; color: var(--text-sub); } /* ロゴの下の © 表記 */
@@ -269,13 +281,13 @@ button { font: inherit; color: inherit; }
 /* ---------- ライトボックス ---------- */
 .lightbox {
   width: min(92vw, 640px); max-height: 92vh; padding: 0; border: 0;
-  border-radius: 28px; background: var(--card); color: var(--text);
+  border-radius: var(--radius); background: var(--card); color: var(--text);
   overflow: visible;
 }
 .lightbox::backdrop { background: rgba(60, 44, 34, .7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .lightbox[open] { animation: pop .25s ease-out; }
 @keyframes pop { from { opacity: 0; transform: scale(.95); } }
-.lightbox__img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 28px 28px 0 0; }
+.lightbox__img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
 .lightbox__cap { padding: 16px 64px 20px; text-align: center; font-weight: 500; line-height: 1.6; }
 .lightbox__close, .lightbox__nav button {
   width: 48px; height: 48px; border: 0; border-radius: 50%; cursor: pointer;
@@ -287,33 +299,20 @@ button { font: inherit; color: inherit; }
 .lightbox__nav { position: absolute; bottom: 12px; left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; }
 .lightbox__nav button { pointer-events: auto; box-shadow: none; background: transparent; }
 
-/* ---------- スマホだけ：左右の余白を半分に ---------- */
-@media (max-width: 599px) {
-  .section { padding-left: 20px; padding-right: 20px; }      /* 40px → 20px */
-  .menu, .shop { padding-left: 18px; padding-right: 18px; }  /* メニューと店舗情報だけ18px */
-  .marquee { margin: 0 -20px; }                               /* 一覧は画面の端まで流れるまま */
-  .hero__inner { padding-left: 16px; padding-right: 16px; }  /* 32px → 16px */
-  .cta-mid { padding-left: 20px; padding-right: 20px; }      /* 40px → 20px */
-  .footer { padding-left: 20px; padding-right: 20px; }       /* 40px → 20px */
-}
-
 /* ---------- タブレット以上 ---------- */
 @media (min-width: 600px) {
+  :root { --section-x: 40px; }  /* 左右の余白 20px → 40px（ページ全体で同じ） */
   .gallery__item { width: 260px; margin-right: 24px; }
   .menu__list { grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
-  .section__title { font-size: 28px; }
-  #menuTitle { font-size: 38px; }
 }
 @media (min-width: 960px) {
-  :root { --header-h: 80px; }
+  :root { --header-h: 80px; --section-y: 120px; --section-x: 80px; }  /* 余白 上下120px・左右80px */
   .header { padding: 0 32px; }
   .header__logo img, .menu-btn { width: 60px; height: 60px; }
-  .hero picture { margin: 0 48px; height: 70vh; border-radius: 0 0 56px 56px; }
+  .hero picture { margin: 0 48px; height: 70vh; }
   .hero__inner { padding-top: 96px; }
-  .section { padding: 120px 80px; }
-  .marquee { margin: 0 -80px; }
   .gallery__item { width: 280px; margin-right: 28px; }
-  .menu { margin: 0 48px; padding: 120px 80px; }
+  .menu { margin: 0 48px; }
   .menu__list { grid-template-columns: repeat(4, 1fr); }
   .shop__body { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .shop__map { aspect-ratio: auto; min-height: 360px; }
