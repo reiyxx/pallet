@@ -153,6 +153,15 @@ button { font: inherit; color: inherit; }
 .hero__img {
   width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 50%;   /* スマホは縦長に中央トリミング */
+  /* Ken Burns エフェクト：写真を20秒かけてゆっくりズームしながら少し動かし、また戻る（くり返し）
+     ・数字（20s）を大きくするとゆっくり、小さくすると速くなる
+     ・「視差効果を減らす」設定の人には動かさない（下の prefers-reduced-motion で止まる） */
+  transform-origin: 60% 40%;
+  animation: ken-burns 20s ease-in-out infinite alternate;
+}
+@keyframes ken-burns {
+  from { transform: scale(1)    translate(0, 0); }
+  to   { transform: scale(1.12) translate(-2%, -1%); }  /* 1.12倍まで拡大（写真のはみ出した分は枠の外に隠れる） */
 }
 .hero__inner {
   padding: 72px var(--section-x) 0; /* 写真と見出しの間（2倍） */ text-align: center; color: var(--text);
@@ -324,13 +333,16 @@ button { font: inherit; color: inherit; }
 }
 @media (min-width: 960px) {
   :root { --header-h: 80px; --section-y: 120px; --section-x: 80px; }  /* 余白 上下120px・左右80px */
+  /* メイン見出し(h1)：PCでは1行に収まる範囲で大きく（最大72px）。左右の余白80pxに加えて、さらに約56pxずつゆとりを残す */
+  :root { --h1-size: min(72px, calc((100vw - 272px) / 11.5)); }
   .header { padding: 0 32px; }
   .header__logo img, .menu-btn { width: 60px; height: 60px; }
   .hero picture { margin: 0 48px; height: 70vh; }
   .hero__inner { padding-top: 96px; }
   .gallery__item { width: 280px; margin-right: 28px; }
   .menu { margin: 0 48px; }
-  .menu__list { grid-template-columns: repeat(2, 1fr); gap: 40px 32px; max-width: 720px; margin: 0 auto; }  /* PCも2列（2つずつ2段）。カードが大きくなりすぎないよう幅720pxまでにして、まん中にそろえる */
+  .menu__list { grid-template-columns: repeat(2, 1fr); gap: 80px 64px; max-width: 832px; margin: 0 auto; }  /* PCも2列（2つずつ2段）。カード同士の間は上下80px・左右64px（2倍）。カードの幅384pxはそのままになるよう、全体を832pxに */
+  .menu-card__photo { aspect-ratio: 4 / 3; }  /* PCでは写真を横長（4:3）にして、カードを横長に見せる */
   .shop__body { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .shop__map { aspect-ratio: auto; min-height: 360px; }
 }
