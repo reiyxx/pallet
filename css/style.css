@@ -33,8 +33,8 @@
   --radius-pill: 999px;   /* ボタン・ラベル（カプセル型） */
   /* 見出しの大きさ：h1 > h2 > h3 > 名前 の順。スマホでは h1 に合わせて小さくなる */
   --h2-size: min(28px, calc(var(--h1-size) * .85));  /* セクションの見出し（PC 28px） */
-  --h3-size: min(22px, calc(var(--h1-size) * .8));   /* 「ドリンク」「フード」（PC 22px） */
-  --name-size: 17px;                                 /* 作品名・商品名 */
+  --h3-size: min(22px, calc(var(--h1-size) * .72));  /* 「ドリンク」「フード」（PC 22px・スマホ約16.5px。スマホでもh2との差がはっきりわかる大きさ） */
+  --name-size: min(17px, calc(var(--h1-size) * .7)); /* 作品名・商品名（PC 17px・スマホ16px。「ドリンク」より小さく） */
   /* セクションの余白 */
   --section-y: 88px;      /* 上下（PCは120px） */
   --section-x: 20px;      /* 左右（タブレット40px・PC80px） */
