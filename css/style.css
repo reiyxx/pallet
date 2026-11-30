@@ -158,9 +158,9 @@ button { font: inherit; color: inherit; }
 /* h2はスマホでもh1より大きくならないよう、h1に合わせて小さくなる（h1 → h2 → h3 の順） */
 .section__title { font-size: min(24px, calc(var(--h1-size) * .85)); font-weight: 700; line-height: 1.5; margin-top: 4px; }
 #menuTitle { font-size: min(34px, calc(var(--h1-size) * .95)); } /* 「メニュー」はほかのh2より大きく、h1よりは小さく */
-.menu__tax { margin-top: 24px; text-align: right; font-size: 13px; color: var(--text-sub); } /* メニュー末尾の税込表記 */
+.menu__tax { margin-top: 24px; text-align: center; font-size: 13px; color: var(--text-sub); } /* メニュー末尾の税込表記（ほかの見出しと同じ中央にそろえる＝整列） */
 .section__text { margin-top: 12px; color: var(--text-sub); }
-.note { margin-top: 72px; font-size: 14px; color: var(--text-sub); text-align: center; }
+.note { margin-top: 20px; font-size: 14px; color: var(--text-sub); text-align: center; } /* 写真のすぐ下に置いて、写真の注意書きだとわかるように（近接） */
 /* ラテアートの説明文と注意書きは、スマホでも1行に収まるよう画面幅に合わせて少し小さくなる（PCでは元の大きさ） */
 .collection .section__text { font-size: min(16px, calc((100vw - 80px) / 21.2)); white-space: nowrap; }
 .collection .note { font-size: min(14px, calc((100vw - 80px) / 23.8)); white-space: nowrap; }
@@ -201,7 +201,8 @@ button { font: inherit; color: inherit; }
 .menu__cat + .menu__cat { margin-top: 56px; }
 .menu__cat-title {
   display: flex; align-items: baseline; gap: 12px; justify-content: center;
-  font-size: 18px; font-weight: 700; margin-bottom: 20px;
+  font-size: 22px; font-weight: 700; margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 1px dashed var(--line); /* 商品名より大きく＋下線で、上の見出しだとわかるように（対比） */
 }
 .menu__cat-title span { font-family: var(--font-en); font-size: min(22px, calc(var(--h1-size) * .8)); color: var(--accent); }
 /* ラテアートコレクションと同じく、正方形の写真を上に置いたカード（スマホ2列） */
