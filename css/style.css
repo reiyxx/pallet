@@ -3,21 +3,27 @@
    色・フォントは :root の変数をまとめて変更できます
    ========================================================= */
 :root {
-  --bg: #F7F1E8;          /* 生成り */
-  --bg-deep: #EFE5D6;
-  --card: #FFFCF7;
+  /* ===== 3色パレット「さくらミルク」（やわらかく、ほっとする可愛い印象） =====
+     メイン   #FBF4EF ミルク     … 背景など、いちばん広い面（約70%）
+     サブ     #F6D6D6 さくら     … ラベル・下線など、やさしく色を添える所（約25%）
+     アクセント #BE4A68 いちごローズ … ボタンだけ（約5%）。白い文字がはっきり読める濃さ */
+  --main: #FBF4EF;
+  --sub: #F6D6D6;
+  --accent: #BE4A68;
+
+  --bg: var(--main);      /* ページの背景 */
+  --bg-deep: #F5E8E3;     /* 写真が出るまでの下地・地図の下地（メインを少し濃く） */
+  --card: #FFFBF9;        /* メニュー・店舗情報の白い面（メインより明るいミルク色） */
   --heading: #5A4636;     /* 見出しの色（こげ茶） */
   --text: #5A411A;        /* 見出し以外の文字の色 */
   --text-sub: #5A411A;    /* 補足の文字も同じ色に統一 */
-  --line: #E4D7C5;
-  --accent: #D9776B;      /* 英語の小見出し・リンクの色（テラコッタピンク） */
-  --accent-deep: #C4605A;
-  --pink: #F2C9C2;        /* ラベル・下線の色 */
+  --line: #EDDAD4;        /* 点線の色（さくら色をうすくした色） */
+  --pink: var(--sub);     /* ラベル・下線の色 */
 
   /* ===== デザインのルール（ここを変えると、ページ全体が同じように変わります） ===== */
   /* ボタン：このページの主役。いちばん大きく、いちばん濃い色にする（色と大きさはすべて同じ） */
-  --btn-bg: #C2476A;      /* ボタンの色（濃いローズピンク。白い文字がはっきり読める濃さ） */
-  --btn-shadow: #943150;  /* ボタンの下の影の色 */
+  --btn-bg: var(--accent); /* ボタンの色（アクセント色のいちごローズ） */
+  --btn-shadow: #8E3550;  /* ボタンの下の影の色（アクセントを濃くした色） */
   --btn-text: #FFFFFF;    /* ボタンの文字の色 */
   /* 主役以外は控えめに：英語の小見出しなどは、落ち着いた茶色にする */
   --muted: #8C7262;
@@ -78,7 +84,7 @@ button { font: inherit; color: inherit; }
   transition: background .3s, box-shadow .3s;
 }
 .header.is-scrolled {
-  background: rgba(247, 241, 232, .92);
+  background: rgba(251, 244, 239, .92); /* メイン色 #FBF4EF を少し透かした色 */
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   box-shadow: 0 2px 16px rgba(90, 70, 54, .08);
 }
@@ -129,12 +135,12 @@ button { font: inherit; color: inherit; }
   border-radius: var(--radius-pill);
   background: var(--btn-bg); color: var(--btn-text);
   font-size: 20px; font-weight: 700; letter-spacing: .08em; text-decoration: none;  /* 18px → 20px */
-  box-shadow: 0 6px 0 var(--btn-shadow), 0 14px 30px rgba(194, 71, 106, .35);
+  box-shadow: 0 6px 0 var(--btn-shadow), 0 14px 30px rgba(190, 74, 104, .35);
   transition: transform .15s, box-shadow .15s;
 }
 .btn-insta .ico { width: 30px; height: 30px; }
 .btn-insta:hover { transform: translateY(-2px); }
-.btn-insta:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--btn-shadow), 0 4px 12px rgba(194, 71, 106, .3); }
+.btn-insta:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--btn-shadow), 0 4px 12px rgba(190, 74, 104, .3); }
 
 /* ---------- 1. メインビジュアル ---------- */
 /* 写真を上、見出し・ボタンをその下に配置（文字は写真に重ねない） */
@@ -240,7 +246,7 @@ button { font: inherit; color: inherit; }
 .menu-card__no { font-family: var(--font-en); font-weight: 700; font-size: 26px; line-height: 1; color: var(--line); color: #CDB79D; }
 .menu-card__label {
   margin-top: 0; padding: 2px 12px; border-radius: var(--radius-pill);
-  background: var(--bg-deep); color: var(--text); /* ピンクはボタンだけに使うため、ラベルは落ち着いたベージュ */
+  background: var(--sub); color: var(--text); /* ラベルはサブ色のさくら（ボタンより目立たない淡い色） */
   font-family: var(--font-en); font-weight: 700; font-size: 13px; letter-spacing: .08em;
 }
 .menu-card__name { margin-top: 8px; font-size: var(--name-size); font-weight: 700; line-height: 1.5; }
