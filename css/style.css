@@ -309,11 +309,18 @@ button { font: inherit; color: inherit; }
 .lightbox__nav { position: absolute; bottom: 12px; left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; }
 .lightbox__nav button { pointer-events: auto; box-shadow: none; background: transparent; }
 
+/* ---------- スマホだけ：ボタンを親指で押しやすく ---------- */
+@media (max-width: 599px) {
+  /* 画面の幅いっぱいに広げて、右手でも左手でも、親指がどこからでも届くようにする
+     （高さは76pxのまま。指で押しやすい目安の48pxより十分大きい） */
+  .btn-insta { width: 100%; min-width: 0; }
+}
+
 /* ---------- タブレット以上 ---------- */
 @media (min-width: 600px) {
   :root { --section-x: 40px; }  /* 左右の余白 20px → 40px（ページ全体で同じ） */
   .gallery__item { width: 260px; margin-right: 24px; }
-  .menu__list { grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
+  .menu__list { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }  /* タブレットは2列 */
 }
 @media (min-width: 960px) {
   :root { --header-h: 80px; --section-y: 120px; --section-x: 80px; }  /* 余白 上下120px・左右80px */
@@ -323,7 +330,7 @@ button { font: inherit; color: inherit; }
   .hero__inner { padding-top: 96px; }
   .gallery__item { width: 280px; margin-right: 28px; }
   .menu { margin: 0 48px; }
-  .menu__list { grid-template-columns: repeat(4, 1fr); }
+  .menu__list { grid-template-columns: repeat(3, 1fr); }  /* PCは3列まで */
   .shop__body { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .shop__map { aspect-ratio: auto; min-height: 360px; }
 }
