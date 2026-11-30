@@ -15,9 +15,12 @@
   --pink: #F2C9C2;        /* ラベル・下線の色 */
 
   /* ===== デザインのルール（ここを変えると、ページ全体が同じように変わります） ===== */
-  /* ボタン：色と大きさはすべて同じ */
-  --btn-bg: #FAC0D1;      /* ボタンの色（淡いピンク） */
-  --btn-shadow: #E89AB0;  /* ボタンの下の影の色 */
+  /* ボタン：このページの主役。いちばん大きく、いちばん濃い色にする（色と大きさはすべて同じ） */
+  --btn-bg: #C2476A;      /* ボタンの色（濃いローズピンク。白い文字がはっきり読める濃さ） */
+  --btn-shadow: #943150;  /* ボタンの下の影の色 */
+  --btn-text: #FFFFFF;    /* ボタンの文字の色 */
+  /* 主役以外は控えめに：英語の小見出しなどは、落ち着いた茶色にする */
+  --muted: #8C7262;
   /* 角丸：3種類だけ使う */
   --radius: 24px;         /* カード・写真・地図・拡大表示 */
   --radius-l: 40px;       /* 大きな面（メイン写真・メニューの背景） */
@@ -115,22 +118,23 @@ button { font: inherit; color: inherit; }
   display: flex; flex-direction: column; align-items: center;
   padding: 18px 0; text-decoration: none; font-size: 18px; font-weight: 500;
 }
-.drawer .en { font-family: var(--font-en); font-size: 13px; color: var(--accent); letter-spacing: .15em; }
+.drawer .en { font-family: var(--font-en); font-size: 13px; color: var(--muted); letter-spacing: .15em; }
 
 /* ---------- ボタン（ゴール） ---------- */
-/* Instagramボタン（4か所すべて同じ色・同じ大きさ。色は :root の --btn-bg。白文字だと読みにくいため文字はこげ茶） */
+/* Instagramボタン（4か所すべて同じ色・同じ大きさ。色は :root の --btn-bg）
+   このページの主役なので、ほかのどの部品より大きく・濃くしてある */
 .btn-insta {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 60px; min-width: 260px; padding: 14px 32px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 76px; min-width: 300px; padding: 18px 40px;   /* 60px → 76px：指でも押しやすい大きさ */
   border-radius: var(--radius-pill);
-  background: var(--btn-bg); color: var(--text);
-  font-size: 18px; font-weight: 700; letter-spacing: .08em; text-decoration: none;
-  box-shadow: 0 6px 0 var(--btn-shadow), 0 10px 24px rgba(232, 154, 176, .35);
+  background: var(--btn-bg); color: var(--btn-text);
+  font-size: 20px; font-weight: 700; letter-spacing: .08em; text-decoration: none;  /* 18px → 20px */
+  box-shadow: 0 6px 0 var(--btn-shadow), 0 14px 30px rgba(194, 71, 106, .35);
   transition: transform .15s, box-shadow .15s;
 }
-.btn-insta .ico { width: 26px; height: 26px; }
+.btn-insta .ico { width: 30px; height: 30px; }
 .btn-insta:hover { transform: translateY(-2px); }
-.btn-insta:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--btn-shadow), 0 4px 12px rgba(232, 154, 176, .3); }
+.btn-insta:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--btn-shadow), 0 4px 12px rgba(194, 71, 106, .3); }
 
 /* ---------- 1. メインビジュアル ---------- */
 /* 写真を上、見出し・ボタンをその下に配置（文字は写真に重ねない） */
@@ -148,7 +152,7 @@ button { font: inherit; color: inherit; }
   padding: 72px var(--section-x) 0; /* 写真と見出しの間（2倍） */ text-align: center; color: var(--text);
 }
 .hero__lead {
-  font-family: var(--font-en); font-weight: 700; font-size: 14px; letter-spacing: .2em; color: var(--accent);
+  font-family: var(--font-en); font-weight: 700; font-size: 14px; letter-spacing: .2em; color: var(--muted); /* 主役のボタンより目立たないよう控えめな色 */
   margin-bottom: 8px;
 }
 .hero__title {
@@ -167,7 +171,7 @@ button { font: inherit; color: inherit; }
 .section__head .hand-ico { width: 48px; height: 48px; margin: 0 auto 8px; color: var(--text); }
 .section__title--ico { display: inline-flex; align-items: center; gap: 8px; } /* アイコンを見出しの前に並べる */
 .section__title--ico .hand-ico { width: 32px; height: 32px; margin: 0; flex: none; }
-.en-title { font-family: var(--font-en); font-weight: 700; font-size: 14px; letter-spacing: .2em; color: var(--accent); }
+.en-title { font-family: var(--font-en); font-weight: 700; font-size: 14px; letter-spacing: .2em; color: var(--muted); } /* 主役のボタンより目立たないよう控えめな色 */
 /* セクションの見出しは、すべて同じ大きさ（--h2-size） */
 .section__title { font-size: var(--h2-size); font-weight: 700; line-height: 1.5; margin-top: 4px; }
 .menu__tax { margin-top: 24px; text-align: center; font-size: 13px; color: var(--text-sub); } /* メニュー末尾の税込表記（ほかの見出しと同じ中央にそろえる＝整列） */
@@ -200,7 +204,7 @@ button { font: inherit; color: inherit; }
   display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
   border-radius: var(--radius); overflow: hidden;
   background: var(--bg-deep);
-  box-shadow: 0 6px 18px rgba(90, 70, 54, .10);
+  box-shadow: 0 2px 8px rgba(90, 70, 54, .06); /* 影はうすく（浮き上がって見えるのはボタンだけ） */
 }
 .gallery__btn img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: transform .5s; }
 .gallery__btn:hover img { transform: scale(1.05); }
@@ -216,7 +220,7 @@ button { font: inherit; color: inherit; }
   font-size: var(--h3-size); font-weight: 700; margin-bottom: 24px;
   padding-bottom: 12px; border-bottom: 1px dashed var(--line); /* 商品名より大きく＋下線で、上の見出しだとわかるように（対比） */
 }
-.menu__cat-title span { font-family: var(--font-en); font-size: var(--h3-size); color: var(--accent); }
+.menu__cat-title span { font-family: var(--font-en); font-size: var(--h3-size); color: var(--muted); }
 /* ラテアートコレクションと同じく、正方形の写真を上に置いたカード（スマホ2列） */
 .menu__list { display: grid; grid-template-columns: 1fr; gap: 32px; } /* スマホは1列 */
 .menu-card {
@@ -224,7 +228,7 @@ button { font: inherit; color: inherit; }
   background: var(--bg); border-radius: var(--radius); padding: 0 0 18px;
   display: flex; flex-direction: column; align-items: flex-start;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(90, 70, 54, .08);
+  box-shadow: 0 2px 8px rgba(90, 70, 54, .05); /* 影はうすく（浮き上がって見えるのはボタンだけ） */
 }
 .menu-card > :not(.menu-card__photo) { margin-left: 14px; margin-right: 14px; }
 .menu-card__photo { width: 100%; aspect-ratio: 1 / 1; margin: 0 0 14px; background: var(--bg-deep); }
@@ -236,7 +240,7 @@ button { font: inherit; color: inherit; }
 .menu-card__no { font-family: var(--font-en); font-weight: 700; font-size: 26px; line-height: 1; color: var(--line); color: #CDB79D; }
 .menu-card__label {
   margin-top: 0; padding: 2px 12px; border-radius: var(--radius-pill);
-  background: var(--pink); color: var(--text);
+  background: var(--bg-deep); color: var(--text); /* ピンクはボタンだけに使うため、ラベルは落ち着いたベージュ */
   font-family: var(--font-en); font-weight: 700; font-size: 13px; letter-spacing: .08em;
 }
 .menu-card__name { margin-top: 8px; font-size: var(--name-size); font-weight: 700; line-height: 1.5; }
@@ -261,7 +265,7 @@ button { font: inherit; color: inherit; }
 }
 .link-row__hint {
   display: inline-flex; align-items: center; gap: 4px;
-  margin-top: 4px; font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 700;
+  margin-top: 4px; font-size: 14px; color: var(--muted); text-decoration: none; font-weight: 700;
 }
 .link-row__hint::after { content: "›"; font-size: 18px; line-height: 1; }
 .shop__map { border-radius: var(--radius); overflow: hidden; background: var(--bg-deep); aspect-ratio: 4 / 3; }
