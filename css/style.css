@@ -330,7 +330,7 @@ button { font: inherit; color: inherit; }
   .hero__inner { padding-top: 96px; }
   .gallery__item { width: 280px; margin-right: 28px; }
   .menu { margin: 0 48px; }
-  .menu__list { grid-template-columns: repeat(3, 1fr); }  /* PCは3列まで */
+  .menu__list { grid-template-columns: repeat(2, 1fr); gap: 40px 32px; max-width: 720px; margin: 0 auto; }  /* PCも2列（2つずつ2段）。カードが大きくなりすぎないよう幅720pxまでにして、まん中にそろえる */
   .shop__body { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .shop__map { aspect-ratio: auto; min-height: 360px; }
 }
