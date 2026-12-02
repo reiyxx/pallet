@@ -341,7 +341,7 @@ button { font: inherit; color: inherit; }
   .hero__inner { padding-top: 96px; }
   .gallery__item { width: 280px; margin-right: 28px; }
   .menu { margin: 0 48px; }
-  .menu__list { grid-template-columns: repeat(2, 1fr); gap: 80px 64px; max-width: 832px; margin: 0 auto; }  /* PCも2列（2つずつ2段）。カード同士の間は上下80px・左右64px（2倍）。カードの幅384pxはそのままになるよう、全体を832pxに */
+  .menu__list { grid-template-columns: repeat(2, 1fr); gap: 80px 64px; max-width: 1278px; margin: 0 auto; }  /* PCも2列（2つずつ2段）。カード同士の間は上下80px・左右64px。全体の幅は最大1278px */
   .menu-card__photo { aspect-ratio: 4 / 3; }  /* PCでは写真を横長（4:3）にして、カードを横長に見せる */
   .shop__body { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .shop__map { aspect-ratio: auto; min-height: 360px; }
