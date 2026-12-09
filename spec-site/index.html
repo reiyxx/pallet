@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>飲むのがもったいない｜3Dラテアートカフェ pallet</title>
+  <meta name="description" content="くま・うさぎ・ハート・白くま。カップからひょっこり顔を出す3Dラテアートのカフェ「pallet」。">
+
+  <!-- フォント：見出し＝Zen Maru Gothic（やわらかく上品）／英字＝Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 背景の装飾アニメーション（PCだけ表示。CSSで制御） -->
+<div class="bg-deco" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- ============ ヘッダー／ナビゲーション（PCで固定） ============ -->
+<header class="header">
+  <div class="header__inner">
+    <a class="header__logo" href="#top">pallet</a>
+    <nav class="nav" aria-label="ページ内メニュー">
+      <ul class="nav__list">
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#access">Access</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ ① ファーストビュー・カフェの内装 ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <figure class="hero__photo">
+      <img src="../images/hero.webp"
+           srcset="../images/hero-sm.webp 880w, ../images/hero.webp 1448w"
+           sizes="(min-width: 1024px) 1080px, 100vw"
+           alt="桜の木とペンダントライトが彩る、ピンクを基調にした pallet の店内"
+           width="1448" height="1086" fetchpriority="high">
+    </figure>
+    <div class="hero__text">
+      <p class="hero__lead">3D Latte Art Cafe</p>
+      <h1 class="hero__title" id="hero-title">飲むのが<br class="sp-only">もったいない</h1>
+      <p class="hero__sub">カップからひょっこり顔を出す、<br>立体のラテアートのお店です。</p>
+    </div>
+    <!-- Instagramボタン 1か所目：メイン画像の直下 -->
+    <div class="btn-wrap">
+      <a class="btn-insta" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagramを見る</a>
+    </div>
+  </section>
+
+  <!-- ============ ② 3Dラテアートコレクション ============ -->
+  <section class="section collection" id="collection" aria-labelledby="collection-title">
+    <div class="section__head">
+      <p class="section__en">Collection</p>
+      <h2 class="section__title" id="collection-title">3Dラテアートコレクション</h2>
+      <p class="section__text">バリスタが一杯ずつ、ミルクの泡で立体に仕上げます。</p>
+    </div>
+
+    <ul class="gallery">
+      <li class="gallery__item fade-in">
+        <figure>
+          <img src="../images/latte-05.webp" srcset="../images/latte-05-sm.webp 1000w, ../images/latte-05.webp 1402w" sizes="(min-width: 768px) 45vw, 90vw" alt="カップから顔と前足をのぞかせた、立体のくまのラテアート" width="600" height="600" loading="lazy">
+          <figcaption>くま</figcaption>
+        </figure>
+      </li>
+      <li class="gallery__item fade-in">
+        <figure>
+          <img src="../images/latte-01.webp" srcset="../images/latte-01-sm.webp 1000w, ../images/latte-01.webp 1402w" sizes="(min-width: 768px) 45vw, 90vw" alt="大きなハートと小さなハートを散りばめた、立体のハートのラテアート" width="600" height="600" loading="lazy">
+          <figcaption>ハート</figcaption>
+        </figure>
+      </li>
+    </ul>
+
+    <!-- Instagramボタン 2か所目：セクションの中央付近 -->
+    <div class="btn-wrap btn-wrap--mid">
+      <p class="btn-wrap__note">ほかの作品はInstagramで毎日更新中</p>
+      <a class="btn-insta" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagramを見る</a>
+    </div>
+
+    <!-- ▼ うさぎ・白くまの写真ができたら、下の2枚と差し替え -->
+    <ul class="gallery">
+      <li class="gallery__item fade-in">
+        <figure>
+          <img src="../images/latte-06.webp" srcset="../images/latte-06-sm.webp 1000w, ../images/latte-06.webp 1402w" sizes="(min-width: 768px) 45vw, 90vw" alt="カップから顔と前足をのぞかせた、立体のねこのラテアート" width="600" height="600" loading="lazy">
+          <figcaption>ねこ</figcaption>
+        </figure>
+      </li>
+      <li class="gallery__item fade-in">
+        <figure>
+          <img src="../images/latte-08.webp" srcset="../images/latte-08-sm.webp 1000w, ../images/latte-08.webp 1402w" sizes="(min-width: 768px) 45vw, 90vw" alt="ホイップといちご、Happy Birthday のクッキーとろうそくを飾ったバースデーラテ" width="600" height="600" loading="lazy">
+          <figcaption>バースデー</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ ③ メニュー ============ -->
+  <section class="section menu" id="menu" aria-labelledby="menu-title">
+    <div class="section__head">
+      <p class="section__en">Menu</p>
+      <h2 class="section__title" id="menu-title">メニュー</h2>
+    </div>
+
+    <h3 class="menu__cat">ドリンク</h3>
+    <ul class="menu__list">
+      <li class="menu-card fade-in">
+        <img class="menu-card__img" src="../images/menu-02.webp" alt="カップから顔をのぞかせる、立体のねこの3Dアートラテ" width="600" height="600" loading="lazy">
+        <div class="menu-card__body">
+          <h4 class="menu-card__name">3Dアートラテ</h4>
+          <p class="menu-card__desc">くま・うさぎ・白くまなど、お好きな動物を選べます。</p>
+          <p class="menu-card__price">¥880</p>
+        </div>
+      </li>
+      <li class="menu-card fade-in">
+        <img class="menu-card__img" src="../images/menu-01.webp" alt="星の形を描いたカフェラテ" width="600" height="600" loading="lazy">
+        <div class="menu-card__body">
+          <h4 class="menu-card__name">カフェラテ</h4>
+          <p class="menu-card__desc">エスプレッソとなめらかなミルクの定番の一杯。</p>
+          <p class="menu-card__price">¥650</p>
+        </div>
+      </li>
+      <li class="menu-card fade-in">
+        <img class="menu-card__img" src="../images/menu-03.webp" alt="リーフ模様を描いた抹茶ラテ" width="600" height="600" loading="lazy">
+        <div class="menu-card__body">
+          <h4 class="menu-card__name">抹茶ラテ</h4>
+          <p class="menu-card__desc">深い緑に白いアートが映える、ほろ苦い一杯。</p>
+          <p class="menu-card__price">¥700</p>
+        </div>
+      </li>
+      <li class="menu-card fade-in">
+        <img class="menu-card__img" src="../images/menu-04.webp" alt="子犬の顔を描いたほうじ茶ラテ" width="600" height="600" loading="lazy">
+        <div class="menu-card__body">
+          <h4 class="menu-card__name">ほうじ茶ラテ</h4>
+          <p class="menu-card__desc">香ばしくてやさしい甘さ。カフェインが気になる方にも。</p>
+          <p class="menu-card__price">¥680</p>
+        </div>
+      </li>
+    </ul>
+
+    <h3 class="menu__cat">スイーツ</h3>
+    <ul class="menu__list">
+      <li class="menu-card fade-in">
+        <img class="menu-card__img" src="../images/menu-06.webp" alt="くまの形のホイップといちごを乗せた2段重ねのパンケーキ" width="600" height="600" loading="lazy">
+        <div class="menu-card__body">
+          <h4 class="menu-card__name">ふわふわパンケーキ</h4>
+          <p class="menu-card__desc">厚さ3cmの2段重ね。ホイップと季節のフルーツを添えて。</p>
+          <p class="menu-card__price">¥1,200</p>
+        </div>
+      </li>
+      <li class="menu-card fade-in">
+        <img class="menu-card__img" src="../images/menu-05.webp" alt="くまのクッキーを飾ったバスクチーズケーキ" width="600" height="600" loading="lazy">
+        <div class="menu-card__body">
+          <h4 class="menu-card__name">バスクチーズケーキ</h4>
+          <p class="menu-card__desc">こんがり表面と、とろける中身。ラテとの相性抜群です。</p>
+          <p class="menu-card__price">¥580</p>
+        </div>
+      </li>
+      <li class="menu-card fade-in">
+        <img class="menu-card__img" src="../images/menu-07.webp" alt="くまのクッキーといちごを飾ったチョコケーキ" width="600" height="600" loading="lazy">
+        <div class="menu-card__body">
+          <h4 class="menu-card__name">チョコケーキ</h4>
+          <p class="menu-card__desc">チョコムースとスポンジを重ねた、しっとり濃厚な味わい。</p>
+          <p class="menu-card__price">¥620</p>
+        </div>
+      </li>
+      <li class="menu-card fade-in">
+        <img class="menu-card__img" src="../images/menu-08.webp" alt="いちごとホイップ、くまのクッキーを包んだクレープ" width="600" height="600" loading="lazy">
+        <div class="menu-card__body">
+          <h4 class="menu-card__name">いちごクレープ</h4>
+          <p class="menu-card__desc">いちごとホイップをたっぷり包んだ、食べ歩きにもぴったりの一品。</p>
+          <p class="menu-card__price">¥750</p>
+        </div>
+      </li>
+    </ul>
+    <p class="menu__note">※ 価格はすべて税込です。</p>
+  </section>
+
+  <!-- ============ ④ 店舗情報・アクセス ============ -->
+  <section class="section access" id="access" aria-labelledby="access-title">
+    <div class="section__head">
+      <p class="section__en">Access</p>
+      <h2 class="section__title" id="access-title">店舗情報・アクセス</h2>
+    </div>
+
+    <div class="access__body">
+      <!-- 店舗情報は「項目名：内容」の組なので dl（説明リスト）を使う -->
+      <dl class="info">
+        <div class="info__row"><dt>店舗名</dt><dd>3Dラテアートカフェ pallet</dd></div>
+        <div class="info__row"><dt>住所</dt><dd>〒000-0000<br>東京都渋谷区ふわふわ町1-2-3 ラテアートビル1F</dd></div>
+        <div class="info__row"><dt>営業時間</dt><dd>10:00〜20:00（L.O. 19:30）</dd></div>
+        <div class="info__row"><dt>定休日</dt><dd>毎週水曜日（祝日の場合は営業）</dd></div>
+      </dl>
+
+      <div class="access__map">
+        <!-- ▼ 住所が決まったら q= の後ろを書き換え -->
+        <iframe src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%8D%97&amp;output=embed"
+                title="pallet の場所を示す地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <!-- Instagramボタン 3か所目：ページ最下部の店舗情報付近 -->
+    <div class="btn-wrap">
+      <a class="btn-insta" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagramを見る</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p><small>&copy; 2026 3D Latte Art Cafe pallet</small></p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

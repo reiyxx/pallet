@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- ===== Google アナリティクス（GA4）：アクセス数を測るためのタグ ===== -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PHB3DR86"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <title>かわいすぎるラテアート｜Latte Art Cafe Pallet</title>
   <meta name="description" content="思わず写真を撮りたくなるラテアートのお店「Pallet」。くまさん駅から徒歩1分。どの一杯に会いに来ますか？">
   <meta name="theme-color" content="#FBF4EF">
@@ -22,11 +31,12 @@
 
   <link rel="icon" href="images/apple-touch-icon.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="preload" as="image" href="images/hero.webp">
+  <link rel="preload" as="image" href="images/hero-sm.webp" media="(max-width: 599px)">
+  <link rel="preload" as="image" href="images/hero.webp" media="(min-width: 600px)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Quicksand:wght@500;700&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=73">
+  <link rel="stylesheet" href="css/style.css?v=75">
 </head>
 <body>
 
@@ -59,6 +69,7 @@
 <section class="hero" aria-labelledby="heroTitle">
   <!-- 店内写真（スマホでは中央を縦長に切り取って表示） -->
   <picture>
+    <source media="(max-width: 599px)" srcset="images/hero-sm.webp" width="880" height="1086">
     <img class="hero__img" src="images/hero.webp" alt="桜の木とペンダントライトが彩る、ピンクを基調にした Pallet の店内" width="1448" height="1086" fetchpriority="high">
   </picture>
   <div class="hero__inner">
@@ -84,35 +95,35 @@
   <ul class="gallery">
     <li class="gallery__item">
       <button class="gallery__btn" type="button" data-full="images/latte-01.webp" data-caption="ハートラテ — まずはここから。王道のまんまるハート。">
-        <img src="images/latte-01.webp" alt="大きなハートと小さなハートを散りばめた、立体のハートのラテアート" width="600" height="600" loading="lazy" decoding="async">
+        <img src="images/latte-01.webp" srcset="images/latte-01-sm.webp 1000w, images/latte-01.webp 1402w" sizes="(min-width: 960px) 350px, (min-width: 600px) 325px, calc(62.5vw - 30px)" alt="大きなハートと小さなハートを散りばめた、立体のハートのラテアート" width="600" height="600" loading="lazy" decoding="async">
       </button>
       <h3 class="gallery__name">ハートラテ</h3>
       <p class="gallery__comment">まずはここから。王道のまんまるハート。</p>
     </li>
     <li class="gallery__item">
       <button class="gallery__btn" type="button" data-full="images/latte-05.webp" data-caption="くまさん — ほっぺの色はその日によって少しずつ違います。">
-        <img src="images/latte-05.webp" alt="カップから顔と前足をのぞかせた、立体のくまのラテアート" width="600" height="600" loading="lazy" decoding="async">
+        <img src="images/latte-05.webp" srcset="images/latte-05-sm.webp 1000w, images/latte-05.webp 1402w" sizes="(min-width: 960px) 350px, (min-width: 600px) 325px, calc(62.5vw - 30px)" alt="カップから顔と前足をのぞかせた、立体のくまのラテアート" width="600" height="600" loading="lazy" decoding="async">
       </button>
       <h3 class="gallery__name">くまさん</h3>
       <p class="gallery__comment">ほっぺの色はその日によって少しずつ違います。</p>
     </li>
     <li class="gallery__item">
       <button class="gallery__btn" type="button" data-full="images/latte-06.webp" data-caption="ねこ — 目が合ったら、もう飲めない。">
-        <img src="images/latte-06.webp" alt="カップから顔と前足をのぞかせた、立体のねこのラテアート" width="600" height="600" loading="lazy" decoding="async">
+        <img src="images/latte-06.webp" srcset="images/latte-06-sm.webp 1000w, images/latte-06.webp 1402w" sizes="(min-width: 960px) 350px, (min-width: 600px) 325px, calc(62.5vw - 30px)" alt="カップから顔と前足をのぞかせた、立体のねこのラテアート" width="600" height="600" loading="lazy" decoding="async">
       </button>
       <h3 class="gallery__name">ねこ</h3>
       <p class="gallery__comment">目が合ったら、もう飲めない。</p>
     </li>
     <li class="gallery__item">
       <button class="gallery__btn" type="button" data-full="images/latte-08.webp" data-caption="Birth Day — ろうそくを灯して、特別な日をお祝い。">
-        <img src="images/latte-08.webp" alt="ホイップといちご、Happy Birthday のクッキーとろうそくを飾ったバースデーラテ" width="600" height="600" loading="lazy" decoding="async">
+        <img src="images/latte-08.webp" srcset="images/latte-08-sm.webp 1000w, images/latte-08.webp 1402w" sizes="(min-width: 960px) 350px, (min-width: 600px) 325px, calc(62.5vw - 30px)" alt="ホイップといちご、Happy Birthday のクッキーとろうそくを飾ったバースデーラテ" width="600" height="600" loading="lazy" decoding="async">
       </button>
       <h3 class="gallery__name">Birth Day</h3>
       <p class="gallery__comment">ろうそくを灯して、特別な日をお祝い。</p>
     </li>
     <li class="gallery__item">
       <button class="gallery__btn" type="button" data-full="images/latte-09.webp" data-caption="Christmas — 星をてっぺんに飾った、ツリーの一杯。※12月限定">
-        <img src="images/latte-09.webp" alt="星のクッキーと赤や金の飾りを乗せた、ツリーの形のクリスマスラテ" width="600" height="600" loading="lazy" decoding="async">
+        <img src="images/latte-09.webp" srcset="images/latte-09-sm.webp 1000w, images/latte-09.webp 1402w" sizes="(min-width: 960px) 350px, (min-width: 600px) 325px, calc(62.5vw - 30px)" alt="星のクッキーと赤や金の飾りを乗せた、ツリーの形のクリスマスラテ" width="600" height="600" loading="lazy" decoding="async">
       </button>
       <h3 class="gallery__name">Christmas</h3>
       <p class="gallery__comment">星をてっぺんに飾った、ツリーの一杯。<br>※12月限定</p>
@@ -132,28 +143,28 @@
     <h3 class="menu__cat-title"><span>Drink</span>ドリンク</h3>
     <ol class="menu__list">
       <li class="menu-card">
-        <figure class="menu-card__photo"><img src="images/menu-01.webp?v=2" alt="星の形を描いたカフェラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <figure class="menu-card__photo"><img src="images/menu-01.webp" srcset="images/menu-01-sm.webp 1000w, images/menu-01.webp 1402w" sizes="(min-width: 960px) min(607px, calc(50vw - 160px)), (min-width: 600px) calc(62vw - 62px), calc(125vw - 50px)" alt="星の形を描いたカフェラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
         <span class="menu-card__label">Latte Art</span>
         <h4 class="menu-card__name">カフェラテ</h4>
         <p class="menu-card__desc">エスプレッソとなめらかなミルク。お好きな絵柄を選べます。</p>
         <p class="menu-card__price">¥650</p>
       </li>
       <li class="menu-card">
-        <figure class="menu-card__photo"><img src="images/menu-02.webp" alt="カップから顔と前足をのぞかせた、立体のねこの3Dアートラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <figure class="menu-card__photo"><img src="images/menu-02.webp" srcset="images/menu-02-sm.webp 1000w, images/menu-02.webp 1402w" sizes="(min-width: 960px) min(607px, calc(50vw - 160px)), (min-width: 600px) calc(62vw - 62px), calc(125vw - 50px)" alt="カップから顔と前足をのぞかせた、立体のねこの3Dアートラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
         <span class="menu-card__label">Latte Art</span>
         <h4 class="menu-card__name">3Dアートラテ</h4>
         <p class="menu-card__desc">カップからひょっこり顔を出す、立体のくまやねこ。</p>
         <p class="menu-card__price">¥880</p>
       </li>
       <li class="menu-card">
-        <figure class="menu-card__photo"><img src="images/menu-03.webp" alt="リーフ模様を描いた抹茶ラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <figure class="menu-card__photo"><img src="images/menu-03.webp" srcset="images/menu-03-sm.webp 1000w, images/menu-03.webp 1402w" sizes="(min-width: 960px) min(607px, calc(50vw - 160px)), (min-width: 600px) calc(62vw - 62px), calc(125vw - 50px)" alt="リーフ模様を描いた抹茶ラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
         <span class="menu-card__label">Tea Latte</span>
         <h4 class="menu-card__name">抹茶ラテ</h4>
         <p class="menu-card__desc">深い緑に白いアートが映える、ほろ苦い一杯。</p>
         <p class="menu-card__price">¥700</p>
       </li>
       <li class="menu-card">
-        <figure class="menu-card__photo"><img src="images/menu-04.webp" alt="子犬の顔と前足を描いたほうじ茶ラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <figure class="menu-card__photo"><img src="images/menu-04.webp" srcset="images/menu-04-sm.webp 1000w, images/menu-04.webp 1402w" sizes="(min-width: 960px) min(607px, calc(50vw - 160px)), (min-width: 600px) calc(62vw - 62px), calc(125vw - 50px)" alt="子犬の顔と前足を描いたほうじ茶ラテ" width="600" height="600" loading="lazy" decoding="async"></figure>
         <span class="menu-card__label">Tea Latte</span>
         <h4 class="menu-card__name">ほうじ茶ラテ</h4>
         <p class="menu-card__desc">香ばしくてやさしい甘さ。カフェインが気になる方にも。</p>
@@ -166,28 +177,28 @@
     <h3 class="menu__cat-title"><span>Food</span>フード</h3>
     <ol class="menu__list">
       <li class="menu-card">
-        <figure class="menu-card__photo"><img src="images/menu-05.webp" alt="くまのクッキーと肉球の粉糖を飾ったバスクチーズケーキ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <figure class="menu-card__photo"><img src="images/menu-05.webp" srcset="images/menu-05-sm.webp 1000w, images/menu-05.webp 1402w" sizes="(min-width: 960px) min(607px, calc(50vw - 160px)), (min-width: 600px) calc(62vw - 62px), calc(125vw - 50px)" alt="くまのクッキーと肉球の粉糖を飾ったバスクチーズケーキ" width="600" height="600" loading="lazy" decoding="async"></figure>
         <span class="menu-card__label">Sweets</span>
         <h4 class="menu-card__name">バスクチーズケーキ</h4>
         <p class="menu-card__desc">こんがり表面と、とろける中身。ラテとの相性抜群です。</p>
         <p class="menu-card__price">¥580</p>
       </li>
       <li class="menu-card">
-        <figure class="menu-card__photo"><img src="images/menu-07.webp" alt="くまのクッキーとハートのチョコ、いちごを飾ったチョコケーキ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <figure class="menu-card__photo"><img src="images/menu-07.webp" srcset="images/menu-07-sm.webp 1000w, images/menu-07.webp 1402w" sizes="(min-width: 960px) min(607px, calc(50vw - 160px)), (min-width: 600px) calc(62vw - 62px), calc(125vw - 50px)" alt="くまのクッキーとハートのチョコ、いちごを飾ったチョコケーキ" width="600" height="600" loading="lazy" decoding="async"></figure>
         <span class="menu-card__label">Sweets</span>
         <h4 class="menu-card__name">チョコケーキ</h4>
         <p class="menu-card__desc">チョコムースとスポンジを重ねた、しっとり濃厚な味わい。</p>
         <p class="menu-card__price">¥620</p>
       </li>
       <li class="menu-card">
-        <figure class="menu-card__photo"><img src="images/menu-06.webp" alt="くまの形のホイップクリームといちごを乗せた、2段重ねのふわふわパンケーキ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <figure class="menu-card__photo"><img src="images/menu-06.webp" srcset="images/menu-06-sm.webp 1000w, images/menu-06.webp 1402w" sizes="(min-width: 960px) min(607px, calc(50vw - 160px)), (min-width: 600px) calc(62vw - 62px), calc(125vw - 50px)" alt="くまの形のホイップクリームといちごを乗せた、2段重ねのふわふわパンケーキ" width="600" height="600" loading="lazy" decoding="async"></figure>
         <span class="menu-card__label">Sweets</span>
         <h4 class="menu-card__name">ふわふわパンケーキ</h4>
         <p class="menu-card__desc">厚さ3cmの2段重ね。ホイップと季節のフルーツを添えて。</p>
         <p class="menu-card__price">¥1,200</p>
       </li>
       <li class="menu-card">
-        <figure class="menu-card__photo"><img src="images/menu-08.webp" alt="いちごとホイップ、くまのクッキーを乗せたピンクの包み紙のクレープ" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <figure class="menu-card__photo"><img src="images/menu-08.webp" srcset="images/menu-08-sm.webp 1000w, images/menu-08.webp 1402w" sizes="(min-width: 960px) min(607px, calc(50vw - 160px)), (min-width: 600px) calc(62vw - 62px), calc(125vw - 50px)" alt="いちごとホイップ、くまのクッキーを乗せたピンクの包み紙のクレープ" width="600" height="600" loading="lazy" decoding="async"></figure>
         <span class="menu-card__label">Sweets</span>
         <h4 class="menu-card__name">いちごクレープ</h4>
         <p class="menu-card__desc">いちごとホイップをたっぷり包んだ、食べ歩きにもぴったりの一品。</p>
@@ -245,6 +256,7 @@
     <p class="cta__tag">#パレットラテ で投稿</p>
     <img class="cta__logo" src="images/logo-footer.jpg" alt="Latte Art Cafe Pallet" width="176" height="176" loading="lazy">
     <p class="cta__copy"><small>&copy; 2026 Latte Art Cafe Pallet</small></p>
+    <p class="cta__privacy"><small>このサイトでは、アクセス状況を知るために Google アナリティクスを使っています。Google アナリティクスは Cookie を使って、個人を特定しない形でデータを集めます。くわしくは <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のポリシー</a>をご覧ください。</small></p>
   </div>
 </section>
 
